@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- DelMind is a frontend-only client for an independently maintained Node/Express API; keep HTTP boundaries in `src/services` and demo behavior in `src/services/mock` so mock operations are never presented as live API work.
+- Use TanStack Start's file-based routing and React Query for all pages and shared server-safe data flows; do not introduce React Router or an app-owned backend.
