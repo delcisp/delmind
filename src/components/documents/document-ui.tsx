@@ -14,22 +14,22 @@ import { Button } from "@/components/ui/button";
 
 const statusConfig = {
   completed: {
-    label: "Completed",
+    label: "Concluído",
     icon: Check,
     className: "border-success/20 bg-success/10 text-success",
   },
   processing: {
-    label: "Processing",
+    label: "Processando",
     icon: LoaderCircle,
     className: "border-warning/20 bg-warning/10 text-warning",
   },
   pending: {
-    label: "Pending",
+    label: "Pendente",
     icon: Clock3,
     className: "border-border bg-secondary/70 text-muted-foreground",
   },
   failed: {
-    label: "Failed",
+    label: "Falhou",
     icon: AlertCircle,
     className: "border-destructive/20 bg-destructive/10 text-destructive",
   },
@@ -80,16 +80,16 @@ export function EmptyDocuments({
         <SearchX className="size-5" />
       </div>
       <h3 className="mt-4 font-display text-base font-semibold">
-        {filtered ? "No documents match" : "Your library is ready"}
+        {filtered ? "Nenhum documento encontrado" : "Sua biblioteca está pronta"}
       </h3>
       <p className="mt-1.5 max-w-sm text-sm leading-6 text-muted-foreground">
         {filtered
-          ? "Try a different search or clear the filters to see more documents."
-          : "Upload a PDF, DOCX, or TXT file to start building your knowledge base."}
+          ? "Tente outra pesquisa ou limpe os filtros para ver mais documentos."
+          : "Envie um arquivo PDF, DOCX ou TXT para começar a criar sua base de conhecimento."}
       </p>
       {filtered && onClear && (
         <Button variant="outline" size="sm" className="mt-5" onClick={onClear}>
-          Clear filters
+          Limpar filtros
         </Button>
       )}
     </div>

@@ -8,9 +8,12 @@ export function RouteError({ reset }: ErrorComponentProps) {
     <div className="flex min-h-[60vh] items-center justify-center p-6">
       <div className="max-w-md text-center">
         <AlertCircle className="mx-auto size-8 text-destructive" />
-        <h1 className="mt-4 font-display text-lg font-semibold">We could not load this view</h1>
+        <h1 className="mt-4 font-display text-lg font-semibold">
+          Não foi possível carregar esta visualização
+        </h1>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          The demo data may be temporarily unavailable. Try loading the view again.
+          Os dados da demonstração podem estar temporariamente indisponíveis. Tente carregar a
+          visualização novamente.
         </p>
         <Button
           className="mt-5"
@@ -19,7 +22,7 @@ export function RouteError({ reset }: ErrorComponentProps) {
             reset();
           }}
         >
-          Try again
+          Tentar novamente
         </Button>
       </div>
     </div>

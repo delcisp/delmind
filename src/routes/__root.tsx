@@ -20,15 +20,15 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <p className="font-display text-7xl font-bold text-primary">404</p>
-        <h1 className="mt-4 font-display text-xl font-semibold">This page is out of scope</h1>
+        <h1 className="mt-4 font-display text-xl font-semibold">Esta página está fora do escopo</h1>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          The page you requested does not exist or may have been moved.
+          A página solicitada não existe ou pode ter sido movida.
         </p>
         <Link
           to="/"
           className="mt-6 inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
         >
-          Back to dashboard
+          Voltar à visão geral
         </Link>
       </div>
     </div>
@@ -44,9 +44,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="font-display text-xl font-semibold">This page did not load</h1>
+        <h1 className="font-display text-xl font-semibold">Esta página não foi carregada</h1>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Something interrupted the workspace. Try again to return to your documents.
+          Algo interrompeu o espaço de trabalho. Tente novamente para voltar aos seus documentos.
         </p>
         <div className="mt-6 flex justify-center gap-2">
           <button
@@ -56,13 +56,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="h-9 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
           >
-            Try again
+            Tentar novamente
           </button>
           <Link
             to="/"
             className="inline-flex h-9 items-center rounded-md border px-4 text-sm font-medium"
           >
-            Go home
+            Ir para o início
           </Link>
         </div>
       </div>
@@ -75,13 +75,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "DelMind — AI Document Intelligence" },
-      { name: "description", content: "Turn documents into answers you can verify with DelMind." },
+      { title: "DelMind — Inteligência de Documentos com IA" },
+      {
+        name: "description",
+        content: "Transforme documentos em respostas que você pode verificar com o DelMind.",
+      },
       { name: "author", content: "DelMind" },
-      { property: "og:title", content: "DelMind — AI Document Intelligence" },
+      { property: "og:title", content: "DelMind — Inteligência de Documentos com IA" },
       {
         property: "og:description",
-        content: "Turn documents into answers you can verify with DelMind.",
+        content: "Transforme documentos em respostas que você pode verificar com o DelMind.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -105,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="pt-BR" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -123,7 +126,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <AppFrame />
-        <Toaster position="bottom-right" />
+        <Toaster position="bottom-right" containerAriaLabel="Notificações" />
       </ThemeProvider>
     </QueryClientProvider>
   );

@@ -6,8 +6,8 @@ import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/forgot-password")({
   head: () =>
     pageHead(
-      "Recover password | DelMind",
-      "Validate the password recovery flow for your DelMind account.",
+      "Recuperar senha | DelMind",
+      "Experimente o fluxo de recuperação de senha da sua conta DelMind.",
     ),
   component: ForgotPasswordPage,
 });
@@ -15,13 +15,13 @@ export const Route = createFileRoute("/forgot-password")({
 function ForgotPasswordPage() {
   return (
     <AuthLayout
-      title="Reset your password"
-      description="Enter your email to try the account recovery experience."
+      title="Redefina sua senha"
+      description="Informe seu e-mail para experimentar a recuperação de conta."
       footer={
         <>
-          Remembered your password?{" "}
+          Lembrou sua senha?{" "}
           <Link to="/login" className="font-medium text-primary hover:underline">
-            Back to sign in
+            Voltar para entrar
           </Link>
         </>
       }

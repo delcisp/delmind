@@ -8,13 +8,13 @@ describe("document upload rules", () => {
 
   it("rejects unsupported file formats", () => {
     expect(validateDocumentFile({ name: "spreadsheet.xlsx", size: 1024 })).toBe(
-      "Choose a PDF, DOCX, or TXT file.",
+      "Escolha um arquivo PDF, DOCX ou TXT.",
     );
   });
 
   it("rejects files over the 25 MB limit", () => {
     expect(validateDocumentFile({ name: "large.pdf", size: MAX_DOCUMENT_BYTES + 1 })).toBe(
-      "Files must be smaller than 25 MB in this demo.",
+      "Os arquivos devem ter no máximo 25 MB nesta demonstração.",
     );
   });
 });

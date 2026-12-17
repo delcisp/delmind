@@ -36,8 +36,8 @@ export const Route = createFileRoute("/documents")({
   loader: ({ context }) => context.queryClient.ensureQueryData(documentsQueryOptions),
   head: () =>
     pageHead(
-      "My Documents | DelMind",
-      "Upload, filter, process, and inspect every document in your DelMind knowledge base.",
+      "Meus documentos | DelMind",
+      "Envie, filtre, processe e inspecione todos os documentos da sua base de conhecimento DelMind.",
     ),
   component: DocumentLibrary,
   errorComponent: RouteError,
@@ -63,12 +63,12 @@ function DocumentLibrary() {
   return (
     <div className="mx-auto max-w-[1600px] px-4 py-7 sm:px-6 lg:px-8 lg:py-8">
       <PageHeader
-        title="My Documents"
-        description="Manage, organize, and prepare every file for intelligent search."
+        title="Meus documentos"
+        description="Gerencie, organize e prepare cada arquivo para a busca inteligente."
         actions={
           <Button onClick={() => setUploadOpen(true)}>
             <Plus />
-            Upload document
+            Enviar documento
           </Button>
         }
       />
@@ -80,12 +80,14 @@ function DocumentLibrary() {
           <UploadCloud className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-sm font-medium">Drop files here, or click to browse</span>
+          <span className="block text-sm font-medium">
+            Arraste arquivos para cá ou clique para procurar
+          </span>
           <span className="mt-1 block text-xs text-muted-foreground">
-            PDF, DOCX and TXT · Up to 25 MB per file
+            PDF, DOCX e TXT · Até 25 MB por arquivo
           </span>
         </span>
-        <span className="hidden text-xs font-medium text-primary sm:block">Choose files</span>
+        <span className="hidden text-xs font-medium text-primary sm:block">Escolher arquivos</span>
       </button>
       <section className="mt-5 overflow-hidden rounded-lg border bg-card">
         <div className="flex flex-col gap-3 border-b p-4 xl:flex-row xl:items-center">
@@ -94,8 +96,8 @@ function DocumentLibrary() {
             <Input
               value={search.q ?? ""}
               onChange={(event) => updateSearch({ q: event.target.value || undefined })}
-              placeholder="Search documents by name..."
-              aria-label="Search documents"
+              placeholder="Pesquisar documentos por nome..."
+              aria-label="Pesquisar documentos"
               className="pl-9"
             />
           </div>
@@ -104,11 +106,11 @@ function DocumentLibrary() {
               value={search.type ?? "all"}
               onValueChange={(value) => updateSearch({ type: value === "all" ? undefined : value })}
             >
-              <SelectTrigger className="sm:w-36" aria-label="Filter by file type">
-                <SelectValue placeholder="All types" />
+              <SelectTrigger className="sm:w-36" aria-label="Filtrar por tipo de arquivo">
+                <SelectValue placeholder="Todos os tipos" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All types</SelectItem>
+                <SelectItem value="all">Todos os tipos</SelectItem>
                 <SelectItem value="PDF">PDF</SelectItem>
                 <SelectItem value="DOCX">DOCX</SelectItem>
                 <SelectItem value="TXT">TXT</SelectItem>
@@ -120,15 +122,15 @@ function DocumentLibrary() {
                 updateSearch({ status: value === "all" ? undefined : value })
               }
             >
-              <SelectTrigger className="sm:w-40" aria-label="Filter by status">
-                <SelectValue placeholder="All statuses" />
+              <SelectTrigger className="sm:w-40" aria-label="Filtrar por status">
+                <SelectValue placeholder="Todos os status" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All statuses</SelectItem>
-                <SelectItem value="completed">Completed</SelectItem>
-                <SelectItem value="processing">Processing</SelectItem>
-                <SelectItem value="pending">Pending</SelectItem>
-                <SelectItem value="failed">Failed</SelectItem>
+                <SelectItem value="all">Todos os status</SelectItem>
+                <SelectItem value="completed">Concluído</SelectItem>
+                <SelectItem value="processing">Processando</SelectItem>
+                <SelectItem value="pending">Pendente</SelectItem>
+                <SelectItem value="failed">Falhou</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -141,7 +143,7 @@ function DocumentLibrary() {
                 onClick={() => navigate({ to: ".", search: { view } })}
               >
                 <SlidersHorizontal />
-                Clear filters
+                Limpar filtros
               </Button>
             )}
             <div className="flex rounded-md border bg-secondary/30 p-0.5">
@@ -149,7 +151,7 @@ function DocumentLibrary() {
                 variant={view === "list" ? "secondary" : "ghost"}
                 size="icon"
                 className="size-7"
-                aria-label="List view"
+                aria-label="Visualização em lista"
                 onClick={() => updateSearch({ view: "list" })}
               >
                 <List />
@@ -158,7 +160,7 @@ function DocumentLibrary() {
                 variant={view === "grid" ? "secondary" : "ghost"}
                 size="icon"
                 className="size-7"
-                aria-label="Grid view"
+                aria-label="Visualização em grade"
                 onClick={() => updateSearch({ view: "grid" })}
               >
                 <Grid2X2 />
@@ -168,11 +170,11 @@ function DocumentLibrary() {
         </div>
         <div className="flex items-center justify-between border-b bg-secondary/15 px-5 py-2.5 text-[11px] text-muted-foreground">
           <span>
-            Showing{" "}
+            Mostrando{" "}
             <strong className="font-medium text-foreground">{filteredDocuments.length}</strong> of{" "}
-            {documents.length} documents
+            {documents.length} {documents.length === 1 ? "documento" : "documentos"}
           </span>
-          <span>Demo library</span>
+          <span>Biblioteca de demonstração</span>
         </div>
         <DocumentList
           documents={filteredDocuments}

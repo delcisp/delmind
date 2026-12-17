@@ -25,8 +25,8 @@ export const Route = createFileRoute("/assistant")({
   },
   head: () =>
     pageHead(
-      "AI Assistant | DelMind",
-      "Ask questions across your documents and inspect answers with page-level source citations.",
+      "Assistente de IA | DelMind",
+      "Faça perguntas sobre seus documentos e inspecione respostas com citações das fontes página por página.",
     ),
   component: AssistantPage,
   errorComponent: RouteError,

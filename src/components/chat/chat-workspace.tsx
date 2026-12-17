@@ -46,9 +46,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
 const suggestions = [
-  "What are my Q3 product priorities?",
-  "When does the Northstar agreement renew?",
-  "What matters most to enterprise buyers?",
+  "Quais são as prioridades do meu produto no Q3?",
+  "Quando o contrato da Northstar é renovado?",
+  "O que é mais importante para compradores corporativos?",
 ];
 
 function SourcePanel({
@@ -62,9 +62,9 @@ function SourcePanel({
     return (
       <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
         <Quote className="size-6 text-muted-foreground/50" />
-        <p className="mt-3 text-xs font-medium">No source selected</p>
+        <p className="mt-3 text-xs font-medium">Nenhuma fonte selecionada</p>
         <p className="mt-1.5 text-[11px] leading-5 text-muted-foreground">
-          Choose a citation to inspect its original context.
+          Escolha uma citação para inspecionar seu contexto original.
         </p>
       </div>
     );
@@ -72,12 +72,12 @@ function SourcePanel({
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b px-4 py-3">
         <div>
-          <p className="text-xs font-semibold">Source inspector</p>
-          <p className="mt-1 text-[10px] text-muted-foreground">Evidence for this answer</p>
+          <p className="text-xs font-semibold">Inspetor de fontes</p>
+          <p className="mt-1 text-[10px] text-muted-foreground">Evidências desta resposta</p>
         </div>
         {onClose && (
           <Button variant="ghost" size="sm" onClick={onClose}>
-            Close
+            Fechar
           </Button>
         )}
       </div>
@@ -87,7 +87,7 @@ function SourcePanel({
             <FileText className="mt-0.5 size-4 shrink-0 text-primary" />
             <div>
               <p className="text-xs font-medium leading-5">{citation.documentName}</p>
-              <p className="mt-1 text-[11px] text-muted-foreground">Page {citation.page}</p>
+              <p className="mt-1 text-[11px] text-muted-foreground">Página {citation.page}</p>
             </div>
           </div>
           <blockquote className="mt-4 border-l-2 border-primary/60 pl-3 text-xs leading-6 text-muted-foreground">
@@ -95,9 +95,9 @@ function SourcePanel({
           </blockquote>
         </div>
         <div className="mt-4 rounded-md bg-primary/7 p-3 text-[11px] leading-5 text-muted-foreground">
-          <span className="font-medium text-foreground">Why this source?</span>
+          <span className="font-medium text-foreground">Por que esta fonte?</span>
           <br />
-          It directly supports the selected statement in the assistant's response.
+          Ela fundamenta diretamente a afirmação selecionada na resposta do assistente.
         </div>
       </div>
       <div className="border-t p-4">
@@ -108,7 +108,7 @@ function SourcePanel({
             search={{ page: citation.page, highlight: true }}
           >
             <FileText />
-            Open page {citation.page}
+            Abrir página {citation.page}
           </Link>
         </Button>
       </div>
@@ -133,7 +133,9 @@ function AssistantMessage({
       <div className="min-w-0 flex-1">
         <div className="mb-1.5 flex items-center gap-2">
           <span className="text-xs font-semibold">DelMind</span>
-          <span className="text-[10px] text-muted-foreground">Answer grounded in your sources</span>
+          <span className="text-[10px] text-muted-foreground">
+            Resposta fundamentada nas suas fontes
+          </span>
         </div>
         <div className="markdown-body">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{message.content}</ReactMarkdown>
@@ -180,11 +182,11 @@ function ConversationList({
       <div className="p-3">
         <Button variant="outline" className="w-full justify-start" onClick={onNew}>
           <Plus />
-          New conversation
+          Nova conversa
         </Button>
       </div>
       <div className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-        Recent
+        Recentes
       </div>
       <div className="flex-1 space-y-1 overflow-y-auto px-2 pb-3">
         {conversations.map((conversation) => (
@@ -198,7 +200,10 @@ function ConversationList({
           >
             <span className="block truncate text-xs font-medium">{conversation.title}</span>
             <span className="mt-1 block truncate text-[10px] text-muted-foreground">
-              {conversation.messages.length} messages · {conversation.documentIds.length} sources
+              {conversation.messages.length}{" "}
+              {conversation.messages.length === 1 ? "mensagem" : "mensagens"} ·{" "}
+              {conversation.documentIds.length}{" "}
+              {conversation.documentIds.length === 1 ? "fonte" : "fontes"}
             </span>
           </button>
         ))}
@@ -209,7 +214,7 @@ function ConversationList({
           className="flex items-center gap-2 rounded-md px-2 py-2 text-[11px] text-muted-foreground hover:bg-accent hover:text-foreground"
         >
           <History className="size-3.5" />
-          View all conversations
+          Ver todas as conversas
         </Link>
       </div>
     </div>
@@ -277,7 +282,7 @@ export function ChatWorkspace({
     },
     onError: () => {
       setPendingQuestion("");
-      toast.error("The demo assistant could not answer. Please try again.");
+      toast.error("O assistente de demonstração não conseguiu responder. Tente novamente.");
     },
   });
 
@@ -285,7 +290,7 @@ export function ChatWorkspace({
     const content = question.trim();
     if (!content || !activeConversationId || send.isPending) return;
     if (selectedDocumentIds.length === 0) {
-      toast.error("Select at least one completed document");
+      toast.error("Selecione pelo menos um documento processado");
       return;
     }
     setInput("");
@@ -329,18 +334,18 @@ export function ChatWorkspace({
             variant="ghost"
             size="icon"
             className="size-8 lg:hidden"
-            aria-label="Open conversation history"
+            aria-label="Abrir histórico de conversas"
             onClick={() => setHistoryOpen(true)}
           >
             <History />
           </Button>
           <div className="min-w-0">
             <h1 className="truncate text-xs font-semibold">
-              {conversation?.title ?? "New conversation"}
+              {conversation?.title ?? "Nova conversa"}
             </h1>
             <p className="mt-0.5 flex items-center gap-1 text-[10px] text-muted-foreground">
               <span className="size-1.5 rounded-full bg-success" />
-              Demo assistant · Sample answers
+              Assistente de demonstração · Respostas de exemplo
             </p>
           </div>
           <div className="ml-auto flex items-center gap-1.5">
@@ -348,12 +353,13 @@ export function ChatWorkspace({
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" size="sm" className="h-8 text-xs">
                   <FileText />
-                  {selectedDocumentIds.length} sources
+                  {selectedDocumentIds.length}{" "}
+                  {selectedDocumentIds.length === 1 ? "fonte" : "fontes"}
                   <ChevronDown />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64">
-                <DropdownMenuLabel>Answer using</DropdownMenuLabel>
+                <DropdownMenuLabel>Responder com base em</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 {completedDocuments.map((document) => (
                   <DropdownMenuCheckboxItem
@@ -370,7 +376,7 @@ export function ChatWorkspace({
               variant="ghost"
               size="icon"
               className="size-8 xl:hidden"
-              aria-label="Inspect sources"
+              aria-label="Inspecionar fontes"
               onClick={() => setSourceOpen(true)}
             >
               <PanelRight />
@@ -385,10 +391,11 @@ export function ChatWorkspace({
                   <Sparkles className="size-5" />
                 </div>
                 <h2 className="mt-5 font-display text-2xl font-bold tracking-[-0.035em]">
-                  Ask your documents anything
+                  Pergunte qualquer coisa aos seus documentos
                 </h2>
                 <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">
-                  Get a focused answer with evidence you can inspect, down to the exact page.
+                  Receba uma resposta objetiva com evidências que você pode inspecionar, até a
+                  página exata.
                 </p>
                 <div className="mt-7 grid w-full gap-2 sm:grid-cols-3">
                   {suggestions.map((suggestion) => (
@@ -433,8 +440,8 @@ export function ChatWorkspace({
                       </div>
                       <div className="flex items-center gap-2 rounded-md text-xs text-muted-foreground">
                         <LoaderCircle className="size-4 animate-spin text-primary" />
-                        Reading {selectedDocumentIds.length}{" "}
-                        {selectedDocumentIds.length === 1 ? "source" : "sources"}...
+                        Lendo {selectedDocumentIds.length}{" "}
+                        {selectedDocumentIds.length === 1 ? "fonte" : "fontes"}...
                       </div>
                     </div>
                   </>
@@ -451,22 +458,23 @@ export function ChatWorkspace({
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={onComposerKeyDown}
-                aria-label="Message DelMind"
-                placeholder="Ask a question about your documents..."
+                aria-label="Mensagem para o DelMind"
+                placeholder="Faça uma pergunta sobre seus documentos..."
                 className="max-h-32 min-h-14 resize-none border-0 bg-transparent px-4 py-3 text-sm shadow-none focus-visible:ring-0"
               />
               <div className="flex items-center justify-between px-3 pb-2">
                 <span className="hidden text-[10px] text-muted-foreground sm:block">
-                  Enter to send · Shift + Enter for a new line
+                  Enter para enviar · Shift + Enter para quebrar linha
                 </span>
                 <span className="text-[10px] text-muted-foreground sm:hidden">
-                  {selectedDocumentIds.length} sources selected
+                  {selectedDocumentIds.length}{" "}
+                  {selectedDocumentIds.length === 1 ? "fonte selecionada" : "fontes selecionadas"}
                 </span>
                 <Button
                   type="submit"
                   size="icon"
                   className="size-8"
-                  aria-label="Send message"
+                  aria-label="Enviar mensagem"
                   disabled={!input.trim() || send.isPending}
                 >
                   {send.isPending ? <LoaderCircle className="animate-spin" /> : <ArrowUp />}
@@ -474,8 +482,8 @@ export function ChatWorkspace({
               </div>
             </div>
             <p className="mt-2 text-center text-[10px] text-muted-foreground">
-              Demo responses are generated from sample content, not a live AI model. Verify
-              important information.
+              As respostas da demonstração são geradas a partir de conteúdo de exemplo, não de um
+              modelo de IA ativo. Verifique as informações importantes.
             </p>
           </form>
         </div>
@@ -486,8 +494,8 @@ export function ChatWorkspace({
       <Sheet open={sourceOpen} onOpenChange={setSourceOpen}>
         <SheetContent className="w-80 p-0">
           <SheetHeader className="sr-only">
-            <SheetTitle>Source inspector</SheetTitle>
-            <SheetDescription>Inspect the evidence used in this answer.</SheetDescription>
+            <SheetTitle>Inspetor de fontes</SheetTitle>
+            <SheetDescription>Inspecione as evidências usadas nesta resposta.</SheetDescription>
           </SheetHeader>
           <SourcePanel citation={activeCitation} />
         </SheetContent>
@@ -495,8 +503,8 @@ export function ChatWorkspace({
       <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
         <SheetContent side="left" className="w-72 p-0">
           <SheetHeader className="sr-only">
-            <SheetTitle>Conversation history</SheetTitle>
-            <SheetDescription>Choose a conversation.</SheetDescription>
+            <SheetTitle>Histórico de conversas</SheetTitle>
+            <SheetDescription>Escolha uma conversa.</SheetDescription>
           </SheetHeader>
           <ConversationList
             conversations={conversations}

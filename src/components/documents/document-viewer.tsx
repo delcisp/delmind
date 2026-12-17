@@ -5,56 +5,57 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 const pageTitles = [
-  "Executive overview",
-  "Context and objectives",
-  "Research foundations",
-  "Audience and needs",
-  "Strategic framework",
-  "Product priorities",
-  "Experience principles",
-  "Delivery plan",
-  "Operating model",
-  "Risks and dependencies",
-  "Measurement framework",
-  "Quality and evidence",
+  "Visão geral executiva",
+  "Contexto e objetivos",
+  "Fundamentos da pesquisa",
+  "Público e necessidades",
+  "Estrutura estratégica",
+  "Prioridades de produto",
+  "Princípios da experiência",
+  "Plano de entrega",
+  "Modelo operacional",
+  "Riscos e dependências",
+  "Estrutura de métricas",
+  "Qualidade e evidências",
 ];
 
 function pageCopy(document: KnowledgeDocument, page: number) {
   if (document.id === "doc-strategy" && page === 6)
     return {
-      title: "Product priorities",
+      title: "Prioridades de produto",
       paragraphs: [
-        "Our Q3 strategy focuses on three connected priorities: trustworthy answers, frictionless knowledge capture, and team-ready collaboration.",
-        "Each priority reinforces the others. Reliable citations create confidence, thoughtful capture expands useful context, and collaboration turns individual findings into shared organizational knowledge.",
+        "Nossa estratégia do Q3 concentra-se em três prioridades conectadas: respostas confiáveis, captura de conhecimento sem atrito e colaboração pronta para equipes.",
+        "Cada prioridade fortalece as demais. Citações confiáveis geram confiança, uma captura bem planejada amplia o contexto útil e a colaboração transforma descobertas individuais em conhecimento organizacional compartilhado.",
       ],
       highlight:
-        "trustworthy answers, frictionless knowledge capture, and team-ready collaboration.",
+        "respostas confiáveis, captura de conhecimento sem atrito e colaboração pronta para equipes.",
     };
   if (document.id === "doc-strategy" && page === 12)
     return {
-      title: "Quality and evidence",
+      title: "Qualidade e evidências",
       paragraphs: [
-        "Every generated answer should provide direct, page-level evidence. Citation coverage and answer usefulness are our primary quality measures.",
-        "A response is complete only when a reader can inspect the supporting passage, understand its surrounding context, and move back to their original question without friction.",
+        "Toda resposta gerada deve fornecer evidências diretas, página por página. A cobertura de citações e a utilidade das respostas são nossas principais medidas de qualidade.",
+        "Uma resposta só está completa quando o leitor pode inspecionar o trecho que a fundamenta, entender o contexto ao redor e voltar à pergunta original sem atrito.",
       ],
-      highlight: "Citation coverage and answer usefulness are our primary quality measures.",
+      highlight:
+        "A cobertura de citações e a utilidade das respostas são nossas principais medidas de qualidade.",
     };
   if (document.id === "doc-agreement" && page === 8)
     return {
-      title: "Term and renewal",
+      title: "Prazo e renovação",
       paragraphs: [
-        "This Agreement automatically renews for successive twelve (12) month terms unless either party provides written notice at least sixty (60) days prior to renewal.",
-        "Any change to commercial terms must be agreed in writing by authorized representatives of both parties before the next renewal period begins.",
+        "Este Contrato é renovado automaticamente por períodos sucessivos de doze (12) meses, salvo se uma das partes apresentar aviso por escrito com pelo menos sessenta (60) dias de antecedência da renovação.",
+        "Qualquer alteração nas condições comerciais deve ser acordada por escrito por representantes autorizados de ambas as partes antes do início do próximo período de renovação.",
       ],
-      highlight: "successive twelve (12) month terms",
+      highlight: "períodos sucessivos de doze (12) meses",
     };
-  const title = pageTitles[(page - 1) % pageTitles.length] ?? "Document notes";
+  const title = pageTitles[(page - 1) % pageTitles.length] ?? "Notas do documento";
   return {
     title,
     paragraphs: [
       document.summary,
-      `This section explores ${title.toLowerCase()} in the context of ${document.collectionName}. It brings together the key findings, decisions, and supporting details from the source material so teams can work from a shared understanding.`,
-      "The source excerpt is preserved for inspection, allowing readers to verify the assistant's response against the original document rather than relying on generated text alone.",
+      `Esta seção explora ${title.toLowerCase()} no contexto de ${document.collectionName}. Reúne as principais descobertas, decisões e detalhes de apoio do material original para que as equipes trabalhem com um entendimento compartilhado.`,
+      "O trecho original é preservado para inspeção, permitindo que os leitores confiram a resposta do assistente no documento de origem em vez de confiar apenas no texto gerado.",
     ],
   };
 }
@@ -83,7 +84,7 @@ export function DocumentViewer({
             variant="ghost"
             size="icon"
             className="size-7"
-            aria-label="Previous page"
+            aria-label="Página anterior"
             disabled={page <= 1}
             onClick={() => changePage(page - 1)}
           >
@@ -91,18 +92,18 @@ export function DocumentViewer({
           </Button>
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Input
-              aria-label="Current page"
+              aria-label="Página atual"
               value={page}
               onChange={(event) => changePage(Number(event.target.value) || 1)}
               className="h-7 w-12 px-1 text-center text-xs"
             />
-            <span>of {document.pages}</span>
+            <span>de {document.pages}</span>
           </div>
           <Button
             variant="ghost"
             size="icon"
             className="size-7"
-            aria-label="Next page"
+            aria-label="Próxima página"
             disabled={page >= document.pages}
             onClick={() => changePage(page + 1)}
           >
@@ -114,7 +115,7 @@ export function DocumentViewer({
             variant="ghost"
             size="icon"
             className="size-7"
-            aria-label="Zoom out"
+            aria-label="Reduzir zoom"
             disabled={zoom <= 60}
             onClick={() => setZoom((value) => value - 10)}
           >
@@ -125,7 +126,7 @@ export function DocumentViewer({
             variant="ghost"
             size="icon"
             className="size-7"
-            aria-label="Zoom in"
+            aria-label="Aumentar zoom"
             disabled={zoom >= 140}
             onClick={() => setZoom((value) => value + 10)}
           >
@@ -135,7 +136,7 @@ export function DocumentViewer({
             variant="ghost"
             size="icon"
             className="size-7"
-            aria-label="Reset zoom"
+            aria-label="Redefinir zoom"
             onClick={() => setZoom(90)}
           >
             <RotateCcw />
@@ -145,13 +146,13 @@ export function DocumentViewer({
       {highlight && (
         <div className="flex items-center gap-2 border-b bg-warning/8 px-4 py-2 text-[11px] text-warning">
           <Highlighter className="size-3.5" />
-          Source passage highlighted on page {page}
+          Trecho da fonte destacado na página {page}
         </div>
       )}
       <div className="flex-1 overflow-auto p-4 sm:p-7">
         {document.fileUrl && document.fileType === "PDF" ? (
           <iframe
-            title={`${document.name} preview`}
+            title={`Visualização de ${document.name}`}
             src={`${document.fileUrl}#page=${page}&zoom=${zoom}`}
             className="h-full min-h-[620px] w-full rounded-md border bg-card"
           />
@@ -165,7 +166,7 @@ export function DocumentViewer({
           >
             <div className="flex items-center justify-between border-b pb-5 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               <span>DelMind / {document.collectionName}</span>
-              <span>Confidential</span>
+              <span>Confidencial</span>
             </div>
             <p className="mt-12 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
               {document.name}
@@ -192,16 +193,16 @@ export function DocumentViewer({
             </div>
             <div className="mt-12 border-l-2 border-primary bg-primary/5 p-5">
               <p className="text-[10px] font-semibold uppercase tracking-wider text-primary">
-                Key takeaway
+                Principal conclusão
               </p>
               <p className="mt-2 text-sm leading-7 text-foreground/75">
-                Source-grounded workflows help teams move faster while keeping every conclusion open
-                to inspection.
+                Fluxos baseados em fontes ajudam as equipes a avançar mais rápido, mantendo cada
+                conclusão aberta à inspeção.
               </p>
             </div>
             <div className="mt-16 flex items-center justify-between border-t pt-4 text-[10px] text-muted-foreground">
-              <span>Northstar workspace</span>
-              <span>Page {page}</span>
+              <span>Espaço Northstar</span>
+              <span>Página {page}</span>
             </div>
           </article>
         )}

@@ -5,20 +5,23 @@ import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/login")({
   head: () =>
-    pageHead("Sign in | DelMind", "Access the DelMind document intelligence demo workspace."),
+    pageHead(
+      "Entrar | DelMind",
+      "Acesse o espaço de demonstração de inteligência documental do DelMind.",
+    ),
   component: LoginPage,
 });
 
 function LoginPage() {
   return (
     <AuthLayout
-      title="Welcome back"
-      description="Sign in to continue exploring your document workspace."
+      title="Boas-vindas de volta"
+      description="Entre para continuar explorando seu espaço de documentos."
       footer={
         <>
-          New to DelMind?{" "}
+          Novo no DelMind?{" "}
           <Link to="/register" className="font-medium text-primary hover:underline">
-            Create a demo profile
+            Criar um perfil de demonstração
           </Link>
         </>
       }

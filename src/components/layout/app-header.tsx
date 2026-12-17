@@ -34,12 +34,12 @@ import { Input } from "@/components/ui/input";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
 const pageNames: Record<string, string> = {
-  "/": "Dashboard",
-  "/documents": "My Documents",
-  "/collections": "Collections",
-  "/assistant": "AI Assistant",
-  "/conversations": "Conversation History",
-  "/settings": "Settings",
+  "/": "Visão geral",
+  "/documents": "Meus documentos",
+  "/collections": "Coleções",
+  "/assistant": "Assistente de IA",
+  "/conversations": "Histórico de conversas",
+  "/settings": "Configurações",
 };
 
 export function AppHeader() {
@@ -49,8 +49,8 @@ export function AppHeader() {
   const { theme, setTheme } = useTheme();
   const { data: documents = [] } = useQuery(documentsQueryOptions);
   const title = pathname.startsWith("/documents/")
-    ? "Document details"
-    : (pageNames[pathname] ?? "Workspace");
+    ? "Detalhes do documento"
+    : (pageNames[pathname] ?? "Espaço de trabalho");
   const results = documents
     .filter((document) => document.name.toLowerCase().includes(query.toLowerCase()))
     .slice(0, 5);
@@ -82,7 +82,7 @@ export function AppHeader() {
             onClick={() => setSearchOpen(true)}
           >
             <Search className="size-3.5" />
-            <span className="text-xs">Search your workspace</span>
+            <span className="text-xs">Pesquisar no seu espaço</span>
             <span className="ml-auto flex items-center gap-0.5 rounded border bg-background px-1.5 py-0.5 text-[10px]">
               <Command className="size-2.5" />K
             </span>
@@ -91,7 +91,7 @@ export function AppHeader() {
             variant="ghost"
             size="icon"
             className="size-8 text-muted-foreground md:hidden"
-            aria-label="Search workspace"
+            aria-label="Pesquisar no espaço de trabalho"
             onClick={() => setSearchOpen(true)}
           >
             <Search />
@@ -102,7 +102,7 @@ export function AppHeader() {
                 variant="ghost"
                 size="icon"
                 className="relative size-8 text-muted-foreground"
-                aria-label="Notifications"
+                aria-label="Notificações"
               >
                 <Bell />
                 <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-primary" />
@@ -110,29 +110,29 @@ export function AppHeader() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-80 p-2">
               <DropdownMenuLabel className="flex items-center justify-between px-2 py-2">
-                Notifications
+                Notificações
                 <CheckCheck className="size-4 text-muted-foreground" />
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
               <div className="p-2">
                 <div className="rounded-md bg-primary/8 p-3">
-                  <p className="text-xs font-medium">Your strategy document is ready</p>
+                  <p className="text-xs font-medium">Seu documento de estratégia está pronto</p>
                   <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                    24 pages indexed and ready to search.
+                    24 páginas indexadas e prontas para pesquisa.
                   </p>
-                  <p className="mt-2 text-[10px] text-muted-foreground">49 minutes ago</p>
+                  <p className="mt-2 text-[10px] text-muted-foreground">há 49 minutos</p>
                 </div>
                 <div className="mt-1 p-3">
-                  <p className="text-xs font-medium">Processing needs attention</p>
+                  <p className="text-xs font-medium">O processamento precisa de atenção</p>
                   <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                    The data processing addendum could not be indexed.
+                    O aditivo de tratamento de dados não pôde ser indexado.
                   </p>
                   <Link
                     to="/documents"
                     search={{ status: "failed" }}
                     className="mt-2 inline-block text-[11px] font-medium text-primary"
                   >
-                    Review document
+                    Revisar documento
                   </Link>
                 </div>
               </div>
@@ -144,7 +144,7 @@ export function AppHeader() {
                 variant="ghost"
                 size="icon"
                 className="size-8 text-muted-foreground"
-                aria-label="Change theme"
+                aria-label="Mudar tema"
               >
                 {theme === "light" ? <Sun /> : theme === "system" ? <Laptop /> : <Moon />}
               </Button>
@@ -152,15 +152,15 @@ export function AppHeader() {
             <DropdownMenuContent align="end">
               <DropdownMenuItem onClick={() => setTheme("light")}>
                 <Sun />
-                Light{theme === "light" && <span className="ml-auto text-primary">✓</span>}
+                Claro{theme === "light" && <span className="ml-auto text-primary">✓</span>}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setTheme("dark")}>
                 <Moon />
-                Dark{theme === "dark" && <span className="ml-auto text-primary">✓</span>}
+                Escuro{theme === "dark" && <span className="ml-auto text-primary">✓</span>}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => setTheme("system")}>
                 <Laptop />
-                System{theme === "system" && <span className="ml-auto text-primary">✓</span>}
+                Sistema{theme === "system" && <span className="ml-auto text-primary">✓</span>}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -169,8 +169,8 @@ export function AppHeader() {
       <Dialog open={searchOpen} onOpenChange={setSearchOpen}>
         <DialogContent className="top-[18%] max-w-xl translate-y-0 gap-0 overflow-hidden p-0">
           <DialogHeader className="sr-only">
-            <DialogTitle>Search workspace</DialogTitle>
-            <DialogDescription>Find documents by name.</DialogDescription>
+            <DialogTitle>Pesquisar no espaço de trabalho</DialogTitle>
+            <DialogDescription>Encontre documentos pelo nome.</DialogDescription>
           </DialogHeader>
           <div className="flex items-center border-b px-4">
             <Search className="size-4 text-muted-foreground" />
@@ -178,13 +178,13 @@ export function AppHeader() {
               autoFocus
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search documents..."
+              placeholder="Pesquisar documentos..."
               className="h-14 border-0 bg-transparent shadow-none focus-visible:ring-0"
             />
           </div>
           <div className="max-h-80 overflow-y-auto p-2">
             <p className="px-2 py-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-              Documents
+              Documentos
             </p>
             {results.map((document) => (
               <Link
@@ -201,7 +201,7 @@ export function AppHeader() {
             ))}
             {results.length === 0 && (
               <p className="px-3 py-8 text-center text-sm text-muted-foreground">
-                No documents found.
+                Nenhum documento encontrado.
               </p>
             )}
           </div>

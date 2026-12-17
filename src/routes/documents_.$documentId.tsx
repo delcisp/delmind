@@ -32,20 +32,20 @@ export const Route = createFileRoute("/documents_/$documentId")({
   },
   head: ({ loaderData }) =>
     pageHead(
-      loaderData ? `${loaderData.name} | DelMind` : "Document not found | DelMind",
-      loaderData?.summary ?? "The requested DelMind document could not be found.",
+      loaderData ? `${loaderData.name} | DelMind` : "Documento não encontrado | DelMind",
+      loaderData?.summary ?? "O documento DelMind solicitado não foi encontrado.",
     ),
   component: DocumentDetails,
   errorComponent: RouteError,
   notFoundComponent: () => (
     <div className="flex min-h-[60vh] flex-col items-center justify-center p-6 text-center">
       <FileText className="size-8 text-muted-foreground" />
-      <h1 className="mt-4 font-display text-xl font-semibold">Document not found</h1>
+      <h1 className="mt-4 font-display text-xl font-semibold">Documento não encontrado</h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        It may have been removed from this demo session.
+        Ele pode ter sido removido desta sessão de demonstração.
       </p>
       <Button asChild className="mt-5">
-        <Link to="/documents">Back to library</Link>
+        <Link to="/documents">Voltar à biblioteca</Link>
       </Button>
     </div>
   ),
@@ -62,7 +62,7 @@ function DocumentDetails() {
       <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center">
         <div className="flex min-w-0 items-center gap-3">
           <Button asChild variant="ghost" size="icon" className="shrink-0 text-muted-foreground">
-            <Link to="/documents" aria-label="Back to documents">
+            <Link to="/documents" aria-label="Voltar aos documentos">
               <ArrowLeft />
             </Link>
           </Button>
@@ -81,7 +81,7 @@ function DocumentDetails() {
           <Button asChild size="sm">
             <Link to="/assistant" search={{ document: document.id }}>
               <MessageSquareText />
-              Ask about this document
+              Perguntar sobre este documento
             </Link>
           </Button>
         </div>
@@ -94,38 +94,38 @@ function DocumentDetails() {
         />
         <aside className="space-y-4 xl:sticky xl:top-[84px]">
           <section className="rounded-lg border bg-card p-5">
-            <h2 className="font-display text-sm font-semibold">Document summary</h2>
+            <h2 className="font-display text-sm font-semibold">Resumo do documento</h2>
             <p className="mt-3 text-xs leading-6 text-muted-foreground">{document.summary}</p>
             <Button asChild variant="outline" size="sm" className="mt-4 w-full">
               <Link to="/assistant" search={{ document: document.id }}>
                 <MessageSquareText />
-                Explore with AI
+                Explorar com IA
               </Link>
             </Button>
           </section>
           <section className="rounded-lg border bg-card p-5">
-            <h2 className="font-display text-sm font-semibold">Details</h2>
+            <h2 className="font-display text-sm font-semibold">Detalhes</h2>
             <dl className="mt-4 space-y-4 text-xs">
               <div className="flex gap-3">
                 <FolderClosed className="mt-0.5 size-3.5 text-muted-foreground" />
                 <div>
-                  <dt className="text-muted-foreground">Collection</dt>
+                  <dt className="text-muted-foreground">Coleção</dt>
                   <dd className="mt-1 font-medium">{document.collectionName}</dd>
                 </div>
               </div>
               <div className="flex gap-3">
                 <UserRound className="mt-0.5 size-3.5 text-muted-foreground" />
                 <div>
-                  <dt className="text-muted-foreground">Uploaded by</dt>
+                  <dt className="text-muted-foreground">Enviado por</dt>
                   <dd className="mt-1 font-medium">{document.author}</dd>
                 </div>
               </div>
               <div className="flex gap-3">
                 <CalendarDays className="mt-0.5 size-3.5 text-muted-foreground" />
                 <div>
-                  <dt className="text-muted-foreground">Upload date</dt>
+                  <dt className="text-muted-foreground">Data de envio</dt>
                   <dd className="mt-1 font-medium">
-                    {new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(
+                    {new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium" }).format(
                       new Date(document.uploadedAt),
                     )}
                   </dd>
@@ -134,8 +134,8 @@ function DocumentDetails() {
             </dl>
           </section>
           <p className="px-2 text-[11px] leading-5 text-muted-foreground">
-            Demo viewer: sample documents use generated previews. PDFs uploaded in this session open
-            in your browser's native viewer.
+            Visualizador de demonstração: documentos de exemplo usam prévias geradas. PDFs enviados
+            nesta sessão abrem no visualizador nativo do navegador.
           </p>
         </aside>
       </div>

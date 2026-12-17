@@ -6,3 +6,4 @@
 - [x] Build cited AI chat and document viewer
 - [x] Build collections, history, settings, and authentication screens
 - [x] Verify navigation, responsive behavior, and TypeScript checks
+- [x] Translate the complete application experience to Brazilian Portuguese

@@ -16,8 +16,8 @@ export const Route = createFileRoute("/conversations")({
   loader: ({ context }) => context.queryClient.ensureQueryData(conversationsQueryOptions),
   head: () =>
     pageHead(
-      "Conversation History | DelMind",
-      "Return to previous document questions, answers, and cited sources.",
+      "Histórico de conversas | DelMind",
+      "Retome perguntas, respostas e fontes citadas dos seus documentos.",
     ),
   component: ConversationHistory,
   errorComponent: RouteError,
@@ -39,7 +39,7 @@ function ConversationHistory() {
     mutationFn: mockChatService.remove,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["conversations"] });
-      toast.success("Conversation removed from this demo");
+      toast.success("Conversa removida desta demonstração");
     },
   });
   const filtered = conversations.filter((conversation) =>
@@ -49,12 +49,12 @@ function ConversationHistory() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:px-8 lg:py-8">
       <PageHeader
-        title="Conversation History"
-        description="Revisit every question, answer, and source in one place."
+        title="Histórico de conversas"
+        description="Revisite cada pergunta, resposta e fonte em um só lugar."
         actions={
           <Button onClick={() => create.mutate()}>
             <Plus />
-            New conversation
+            Nova conversa
           </Button>
         }
       />
@@ -65,14 +65,14 @@ function ConversationHistory() {
           onChange={(event) =>
             navigate({ to: ".", search: { q: event.target.value || undefined }, replace: true })
           }
-          placeholder="Search conversations..."
-          aria-label="Search conversations"
+          placeholder="Pesquisar conversas..."
+          aria-label="Pesquisar conversas"
           className="pl-9"
         />
       </div>
       <section className="mt-5 overflow-hidden rounded-lg border bg-card">
         <div className="border-b bg-secondary/20 px-5 py-3 text-[11px] text-muted-foreground">
-          {filtered.length} conversations in this demo
+          {filtered.length} {filtered.length === 1 ? "conversa" : "conversas"} nesta demonstração
         </div>
         {filtered.length ? (
           <div className="divide-y">
@@ -95,15 +95,16 @@ function ConversationHistory() {
                       {conversation.title}
                     </Link>
                     <p className="mt-1 truncate text-xs text-muted-foreground">
-                      {lastMessage?.content ?? "No messages yet"}
+                      {lastMessage?.content ?? "Nenhuma mensagem ainda"}
                     </p>
                     <div className="mt-2 flex items-center gap-3 text-[10px] text-muted-foreground">
                       <span className="flex items-center gap-1">
                         <FileText className="size-3" />
-                        {conversation.documentIds.length} sources
+                        {conversation.documentIds.length}{" "}
+                        {conversation.documentIds.length === 1 ? "fonte" : "fontes"}
                       </span>
                       <span>
-                        {new Intl.DateTimeFormat("en-US", {
+                        {new Intl.DateTimeFormat("pt-BR", {
                           month: "short",
                           day: "numeric",
                         }).format(new Date(conversation.updatedAt))}
@@ -114,7 +115,7 @@ function ConversationHistory() {
                     variant="ghost"
                     size="icon"
                     className="size-8 text-muted-foreground"
-                    aria-label={`Delete ${conversation.title}`}
+                    aria-label={`Excluir ${conversation.title}`}
                     onClick={() => remove.mutate(conversation.id)}
                   >
                     <Trash2 />
@@ -128,7 +129,7 @@ function ConversationHistory() {
                     <Link
                       to="/assistant"
                       search={{ conversation: conversation.id }}
-                      aria-label={`Open ${conversation.title}`}
+                      aria-label={`Abrir ${conversation.title}`}
                     >
                       <ArrowRight />
                     </Link>
@@ -140,9 +141,9 @@ function ConversationHistory() {
         ) : (
           <div className="p-16 text-center">
             <MessageSquareText className="mx-auto size-6 text-muted-foreground" />
-            <p className="mt-3 text-sm font-medium">No conversations found</p>
+            <p className="mt-3 text-sm font-medium">Nenhuma conversa encontrada</p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Try another search or start a new conversation.
+              Tente outra pesquisa ou inicie uma nova conversa.
             </p>
           </div>
         )}

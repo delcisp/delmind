@@ -29,8 +29,8 @@ export const Route = createFileRoute("/collections")({
     ]),
   head: () =>
     pageHead(
-      "Collections | DelMind",
-      "Organize documents into focused knowledge collections for better answers.",
+      "Coleções | DelMind",
+      "Organize documentos em coleções de conhecimento específicas para obter respostas melhores.",
     ),
   component: CollectionsPage,
   errorComponent: RouteError,
@@ -43,6 +43,9 @@ const collectionColors = {
   amber: "bg-warning/10 text-warning border-warning/20",
 };
 
+const formatDocumentCount = (count: number) =>
+  `${count} ${count === 1 ? "documento" : "documentos"}`;
+
 function CollectionsPage() {
   const { data: collections } = useSuspenseQuery(collectionsQueryOptions);
   const { data: documents } = useSuspenseQuery(documentsQueryOptions);
@@ -54,7 +57,7 @@ function CollectionsPage() {
     mutationFn: collectionService.create,
     onSuccess: async (collection) => {
       await queryClient.invalidateQueries({ queryKey: ["collections"] });
-      toast.success(`${collection.name} created`);
+      toast.success(`${collection.name} criada`);
       setOpen(false);
       setName("");
       setDescription("");
@@ -65,19 +68,19 @@ function CollectionsPage() {
     if (name.trim())
       create.mutate({
         name: name.trim(),
-        description: description.trim() || "A focused collection for your documents.",
+        description: description.trim() || "Uma coleção dedicada aos seus documentos.",
       });
   };
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8 lg:py-8">
       <PageHeader
-        title="Collections"
-        description="Give every project a focused knowledge base. Organize once, ask across exactly the right sources."
+        title="Coleções"
+        description="Dê a cada projeto uma base de conhecimento dedicada. Organize uma vez e consulte exatamente as fontes certas."
         actions={
           <Button onClick={() => setOpen(true)}>
             <Plus />
-            New collection
+            Nova coleção
           </Button>
         }
       />
@@ -102,7 +105,7 @@ function CollectionsPage() {
                 <Link
                   to="/documents"
                   search={{ collection: collection.id }}
-                  aria-label={`Open ${collection.name}`}
+                  aria-label={`Abrir ${collection.name}`}
                 >
                   <ArrowUpRight />
                 </Link>
@@ -119,10 +122,9 @@ function CollectionsPage() {
                 className="flex items-center gap-1.5 text-xs font-medium hover:text-primary"
               >
                 <Files className="size-3.5" />
-                {
-                  documents.filter((document) => document.collectionId === collection.id).length
-                }{" "}
-                documents
+                {formatDocumentCount(
+                  documents.filter((document) => document.collectionId === collection.id).length,
+                )}
               </Link>
               <span className="text-[10px] text-muted-foreground">{collection.updatedAt}</span>
             </div>
@@ -135,9 +137,9 @@ function CollectionsPage() {
           <span className="grid size-10 place-items-center rounded-lg bg-secondary text-muted-foreground">
             <FolderPlus className="size-4" />
           </span>
-          <span className="mt-4 text-sm font-medium">Create a collection</span>
+          <span className="mt-4 text-sm font-medium">Criar uma coleção</span>
           <span className="mt-1.5 text-xs text-muted-foreground">
-            Group documents around a project or topic
+            Agrupe documentos por projeto ou assunto
           </span>
         </button>
       </div>
@@ -145,39 +147,39 @@ function CollectionsPage() {
         <DialogContent>
           <form onSubmit={submit}>
             <DialogHeader>
-              <DialogTitle className="font-display text-xl">Create a collection</DialogTitle>
+              <DialogTitle className="font-display text-xl">Criar uma coleção</DialogTitle>
               <DialogDescription>
-                Organize related documents into a focused space for search and chat.
+                Organize documentos relacionados em um espaço dedicado para pesquisa e conversas.
               </DialogDescription>
             </DialogHeader>
             <div className="mt-5 space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="collection-name">Name</Label>
+                <Label htmlFor="collection-name">Nome</Label>
                 <Input
                   id="collection-name"
                   value={name}
                   onChange={(event) => setName(event.target.value)}
-                  placeholder="e.g. Product Discovery"
+                  placeholder="ex.: Descoberta de Produto"
                   required
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="collection-description">Description</Label>
+                <Label htmlFor="collection-description">Descrição</Label>
                 <Textarea
                   id="collection-description"
                   value={description}
                   onChange={(event) => setDescription(event.target.value)}
-                  placeholder="What belongs in this collection?"
+                  placeholder="O que faz parte desta coleção?"
                   className="min-h-24"
                 />
               </div>
             </div>
             <DialogFooter className="mt-6 gap-2 sm:space-x-0">
               <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
-                Cancel
+                Cancelar
               </Button>
               <Button type="submit" disabled={!name.trim() || create.isPending}>
-                Create collection
+                Criar coleção
               </Button>
             </DialogFooter>
           </form>

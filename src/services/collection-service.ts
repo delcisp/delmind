@@ -13,7 +13,7 @@ export const collectionService = {
       ...input,
       documentCount: 0,
       color: "violet",
-      updatedAt: "Created just now",
+      updatedAt: "Criada agora",
     };
     collections = [...collections, collection];
     return collection;

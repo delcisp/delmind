@@ -14,8 +14,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 export const Route = createFileRoute("/settings")({
   head: () =>
     pageHead(
-      "Settings | DelMind",
-      "Manage your DelMind profile, appearance, and workspace notifications.",
+      "Configurações | DelMind",
+      "Gerencie seu perfil DelMind, a aparência e as notificações do espaço de trabalho.",
     ),
   component: SettingsPage,
 });
@@ -26,36 +26,36 @@ function SettingsPage() {
   const [answerEmails, setAnswerEmails] = useState(false);
   const saveProfile = (event: FormEvent) => {
     event.preventDefault();
-    toast.success("Profile changes applied to this demo");
+    toast.success("Alterações do perfil aplicadas nesta demonstração");
   };
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-7 sm:px-6 lg:px-8 lg:py-8">
       <PageHeader
-        title="Settings"
-        description="Manage your personal details and tailor the workspace to how you work."
+        title="Configurações"
+        description="Gerencie seus dados pessoais e adapte o espaço de trabalho à sua forma de trabalhar."
       />
       <Tabs defaultValue="profile" className="mt-7">
         <TabsList className="h-10 bg-secondary/60">
           <TabsTrigger value="profile">
             <UserRound />
-            Profile
+            Perfil
           </TabsTrigger>
           <TabsTrigger value="appearance">
             <Palette />
-            Appearance
+            Aparência
           </TabsTrigger>
           <TabsTrigger value="notifications">
             <Bell />
-            Notifications
+            Notificações
           </TabsTrigger>
         </TabsList>
         <TabsContent value="profile" className="mt-5">
           <form onSubmit={saveProfile} className="rounded-lg border bg-card">
             <div className="border-b p-5">
-              <h2 className="font-display text-sm font-semibold">Personal information</h2>
+              <h2 className="font-display text-sm font-semibold">Informações pessoais</h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                Your profile details for this demo workspace.
+                Os dados do seu perfil neste espaço de demonstração.
               </p>
             </div>
             <div className="p-5">
@@ -65,50 +65,55 @@ function SettingsPage() {
                 </span>
                 <div>
                   <p className="text-sm font-medium">Delciane Souza</p>
-                  <p className="mt-1 text-xs text-muted-foreground">Workspace owner</p>
+                  <p className="mt-1 text-xs text-muted-foreground">Proprietária do espaço</p>
                 </div>
               </div>
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="settings-name">Full name</Label>
+                  <Label htmlFor="settings-name">Nome completo</Label>
                   <Input id="settings-name" defaultValue="Delciane Souza" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="settings-email">Email address</Label>
-                  <Input id="settings-email" type="email" defaultValue="delciane@example.com" />
+                  <Label htmlFor="settings-email">Endereço de e-mail</Label>
+                  <Input id="settings-email" type="email" defaultValue="delciane@exemplo.com" />
                 </div>
                 <div className="space-y-2 sm:col-span-2">
-                  <Label htmlFor="settings-workspace">Workspace name</Label>
-                  <Input id="settings-workspace" defaultValue="Northstar workspace" />
+                  <Label htmlFor="settings-workspace">Nome do espaço de trabalho</Label>
+                  <Input id="settings-workspace" defaultValue="Espaço Northstar" />
                 </div>
               </div>
             </div>
             <div className="flex justify-end border-t bg-secondary/15 px-5 py-4">
-              <Button type="submit">Save changes</Button>
+              <Button type="submit">Salvar alterações</Button>
             </div>
           </form>
         </TabsContent>
         <TabsContent value="appearance" className="mt-5">
           <section className="rounded-lg border bg-card">
             <div className="border-b p-5">
-              <h2 className="font-display text-sm font-semibold">Interface theme</h2>
+              <h2 className="font-display text-sm font-semibold">Tema da interface</h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                Choose the appearance that is most comfortable for you.
+                Escolha a aparência mais confortável para você.
               </p>
             </div>
             <div className="grid gap-3 p-5 sm:grid-cols-3">
               {[
                 {
                   id: "light" as const,
-                  label: "Light",
-                  description: "Bright and clear",
+                  label: "Claro",
+                  description: "Claro e nítido",
                   icon: Sun,
                 },
-                { id: "dark" as const, label: "Dark", description: "Focused and calm", icon: Moon },
+                {
+                  id: "dark" as const,
+                  label: "Escuro",
+                  description: "Focado e tranquilo",
+                  icon: Moon,
+                },
                 {
                   id: "system" as const,
-                  label: "System",
-                  description: "Match your device",
+                  label: "Sistema",
+                  description: "Igual ao seu dispositivo",
                   icon: Laptop,
                 },
               ].map((option) => (
@@ -135,17 +140,17 @@ function SettingsPage() {
         <TabsContent value="notifications" className="mt-5">
           <section className="rounded-lg border bg-card">
             <div className="border-b p-5">
-              <h2 className="font-display text-sm font-semibold">Email notifications</h2>
+              <h2 className="font-display text-sm font-semibold">Notificações por e-mail</h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                Demo preferences are kept for this session only.
+                As preferências da demonstração são mantidas apenas nesta sessão.
               </p>
             </div>
             <div className="divide-y px-5">
               <div className="flex items-center justify-between gap-4 py-5">
                 <div>
-                  <Label htmlFor="processing-emails">Document processing</Label>
+                  <Label htmlFor="processing-emails">Processamento de documentos</Label>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Know when a document is ready or needs attention.
+                    Saiba quando um documento estiver pronto ou precisar de atenção.
                   </p>
                 </div>
                 <Switch
@@ -156,9 +161,9 @@ function SettingsPage() {
               </div>
               <div className="flex items-center justify-between gap-4 py-5">
                 <div>
-                  <Label htmlFor="answer-emails">Long-running answers</Label>
+                  <Label htmlFor="answer-emails">Respostas demoradas</Label>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Get notified when a complex answer is ready.
+                    Receba um aviso quando uma resposta complexa estiver pronta.
                   </p>
                 </div>
                 <Switch
@@ -169,8 +174,12 @@ function SettingsPage() {
               </div>
             </div>
             <div className="flex justify-end border-t bg-secondary/15 px-5 py-4">
-              <Button onClick={() => toast.success("Notification preferences saved for this demo")}>
-                Save preferences
+              <Button
+                onClick={() =>
+                  toast.success("Preferências de notificação salvas nesta demonstração")
+                }
+              >
+                Salvar preferências
               </Button>
             </div>
           </section>

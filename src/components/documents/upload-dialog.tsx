@@ -42,15 +42,15 @@ export function UploadDialog({
     mutationFn: documentService.upload,
     onSuccess: async (document) => {
       await queryClient.invalidateQueries({ queryKey: ["documents"] });
-      toast.success("Upload started", {
-        description: `${document.name} is being processed in this demo.`,
+      toast.success("Envio iniciado", {
+        description: `${document.name} está sendo processado nesta demonstração.`,
       });
       setFile(null);
       onOpenChange(false);
     },
     onError: () =>
-      toast.error("Upload failed", {
-        description: "The local demo could not add this file. Please try again.",
+      toast.error("Falha no envio", {
+        description: "A demonstração local não conseguiu adicionar este arquivo. Tente novamente.",
       }),
   });
 
@@ -75,9 +75,12 @@ export function UploadDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle className="font-display text-xl">Add to your knowledge base</DialogTitle>
+          <DialogTitle className="font-display text-xl">
+            Adicione à sua base de conhecimento
+          </DialogTitle>
           <DialogDescription>
-            Upload a document to make it searchable. Files stay in this browser session.
+            Envie um documento para torná-lo pesquisável. Os arquivos ficam nesta sessão do
+            navegador.
           </DialogDescription>
         </DialogHeader>
         <div
@@ -94,7 +97,7 @@ export function UploadDialog({
             type="file"
             accept=".pdf,.docx,.txt"
             className="sr-only"
-            aria-label="Choose document"
+            aria-label="Escolher documento"
             onChange={(event) => selectFile(event.target.files?.[0])}
           />
           {file ? (
@@ -105,13 +108,13 @@ export function UploadDialog({
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium">{file.name}</p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {(file.size / (1024 * 1024)).toFixed(2)} MB · Ready to upload
+                  {(file.size / (1024 * 1024)).toFixed(2).replace(".", ",")} MB · Pronto para enviar
                 </p>
               </div>
               <Button
                 variant="ghost"
                 size="icon"
-                aria-label="Remove selected file"
+                aria-label="Remover arquivo selecionado"
                 onClick={() => setFile(null)}
               >
                 <X />
@@ -122,8 +125,10 @@ export function UploadDialog({
               <div className="mx-auto grid size-11 place-items-center rounded-lg border bg-background text-primary">
                 <UploadCloud className="size-5" />
               </div>
-              <p className="mt-4 text-sm font-medium">Drop your document here</p>
-              <p className="mt-1 text-xs text-muted-foreground">PDF, DOCX or TXT · Maximum 25 MB</p>
+              <p className="mt-4 text-sm font-medium">Arraste seu documento para cá</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                PDF, DOCX ou TXT · Máximo de 25 MB
+              </p>
               <Button
                 variant="outline"
                 size="sm"
@@ -131,7 +136,7 @@ export function UploadDialog({
                 onClick={() => inputRef.current?.click()}
               >
                 <FileUp />
-                Choose file
+                Escolher arquivo
               </Button>
             </>
           )}
@@ -142,7 +147,7 @@ export function UploadDialog({
           </p>
         )}
         <div className="space-y-2">
-          <Label htmlFor="upload-collection">Add to collection</Label>
+          <Label htmlFor="upload-collection">Adicionar à coleção</Label>
           <Select value={collectionId} onValueChange={setCollectionId}>
             <SelectTrigger id="upload-collection">
               <SelectValue />
@@ -158,14 +163,14 @@ export function UploadDialog({
         </div>
         <DialogFooter className="mt-2 gap-2 sm:space-x-0">
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            Cancelar
           </Button>
           <Button
             disabled={!file || upload.isPending}
             onClick={() => file && upload.mutate({ file, collectionId })}
           >
             {upload.isPending ? <LoaderCircle className="animate-spin" /> : <UploadCloud />}
-            {upload.isPending ? "Uploading..." : "Upload document"}
+            {upload.isPending ? "Enviando..." : "Enviar documento"}
           </Button>
         </DialogFooter>
       </DialogContent>

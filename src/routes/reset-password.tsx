@@ -6,8 +6,8 @@ import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/reset-password")({
   head: () =>
     pageHead(
-      "Choose a new password | DelMind",
-      "Try the DelMind new-password form in the frontend demo recovery flow.",
+      "Escolha uma nova senha | DelMind",
+      "Experimente o formulário de nova senha no fluxo de recuperação da demonstração.",
     ),
   component: ResetPasswordPage,
 });
@@ -15,11 +15,11 @@ export const Route = createFileRoute("/reset-password")({
 function ResetPasswordPage() {
   return (
     <AuthLayout
-      title="Choose a new password"
-      description="Use at least eight characters. This demo validates the form without changing an account."
+      title="Escolha uma nova senha"
+      description="Use pelo menos oito caracteres. Esta demonstração valida o formulário sem alterar uma conta."
       footer={
         <Link to="/login" className="font-medium text-primary hover:underline">
-          Back to sign in
+          Voltar para entrar
         </Link>
       }
     >

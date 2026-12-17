@@ -22,45 +22,47 @@ export function AuthLayout({
         <div className="relative my-auto max-w-lg py-12">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/8 px-3 py-1.5 text-[11px] font-medium text-primary">
             <Sparkles className="size-3" />
-            Document intelligence, made clear
+            Inteligência documental com clareza
           </div>
           <h2 className="mt-6 font-display text-4xl font-bold leading-[1.15] tracking-[-0.045em]">
-            Your documents.
+            Seus documentos.
             <br />
-            Finally part of the
+            Agora parte da
             <br />
-            <span className="text-primary">conversation.</span>
+            <span className="text-primary">conversa.</span>
           </h2>
           <p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">
-            Search less. Understand more. DelMind turns your files into reliable answers with
-            evidence you can verify.
+            Pesquise menos. Entenda mais. O DelMind transforma seus arquivos em respostas confiáveis
+            com evidências que você pode verificar.
           </p>
           <div className="mt-9 rounded-xl border bg-background p-5 shadow-[0_24px_60px_color-mix(in_oklab,var(--background)_55%,transparent)]">
             <div className="flex items-center gap-2 text-xs font-medium">
               <span className="grid size-6 place-items-center rounded-md bg-primary text-primary-foreground">
                 <Sparkles className="size-3" />
               </span>
-              Answer from your knowledge base
+              Resposta da sua base de conhecimento
             </div>
             <p className="mt-4 text-xs leading-6 text-muted-foreground">
-              The Q3 strategy prioritizes{" "}
+              A estratégia do Q3 prioriza{" "}
               <strong className="font-medium text-foreground">
-                trustworthy answers, frictionless capture, and team collaboration.
+                respostas confiáveis, captura sem atrito e colaboração em equipe.
               </strong>
             </p>
             <div className="mt-4 flex items-center gap-2 rounded-md border bg-secondary/35 p-3">
               <FileText className="size-4 text-primary" />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[11px] font-medium">Q3 Product Strategy.pdf</p>
+                <p className="truncate text-[11px] font-medium">Estratégia de Produto Q3.pdf</p>
                 <p className="mt-0.5 text-[10px] text-muted-foreground">
-                  Page 6 · Product priorities
+                  Página 6 · Prioridades de produto
                 </p>
               </div>
               <CheckCircle2 className="size-4 text-success" />
             </div>
           </div>
         </div>
-        <p className="text-[11px] text-muted-foreground">© 2026 DelMind · Frontend demo</p>
+        <p className="text-[11px] text-muted-foreground">
+          © 2026 DelMind · Demonstração de interface
+        </p>
       </aside>
       <main className="flex min-h-screen flex-col px-5 py-6 sm:px-10">
         <div className="flex items-center justify-between lg:justify-end">
@@ -72,7 +74,7 @@ export function AuthLayout({
             className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="size-3.5" />
-            Back to demo
+            Voltar à demonstração
           </Link>
         </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
@@ -84,7 +86,8 @@ export function AuthLayout({
           <div className="mt-6 text-center text-sm text-muted-foreground">{footer}</div>
         </div>
         <p className="text-center text-[10px] leading-5 text-muted-foreground">
-          Demo authentication only. No account is created and no credentials are sent.
+          Autenticação apenas para demonstração. Nenhuma conta é criada e nenhuma credencial é
+          enviada.
         </p>
       </main>
     </div>

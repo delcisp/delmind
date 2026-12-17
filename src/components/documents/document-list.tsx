@@ -27,7 +27,7 @@ import {
 } from "@/components/ui/table";
 
 function formatDate(value: string) {
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("pt-BR", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -39,13 +39,15 @@ function downloadDocument(document: KnowledgeDocument) {
     document.fileUrl ??
     URL.createObjectURL(
       new Blob(
-        [`${document.name}\n\n${document.summary}\n\nDemo document exported from DelMind.`],
+        [
+          `${document.name}\n\n${document.summary}\n\nDocumento de demonstração exportado do DelMind.`,
+        ],
         { type: "text/plain" },
       ),
     );
   const anchor = window.document.createElement("a");
   anchor.href = url;
-  anchor.download = document.fileUrl ? document.name : `${document.name}.summary.txt`;
+  anchor.download = document.fileUrl ? document.name : `${document.name}.resumo.txt`;
   anchor.click();
   if (!document.fileUrl) URL.revokeObjectURL(url);
 }
@@ -57,14 +59,14 @@ function DocumentActions({ document }: { document: KnowledgeDocument }) {
     mutationFn: documentService.remove,
     onSuccess: async () => {
       await refresh();
-      toast.success("Document removed from this demo");
+      toast.success("Documento removido desta demonstração");
     },
   });
   const retry = useMutation({
     mutationFn: documentService.retry,
     onSuccess: async () => {
       await refresh();
-      toast.success("Processing restarted");
+      toast.success("Processamento reiniciado");
     },
   });
 
@@ -75,7 +77,7 @@ function DocumentActions({ document }: { document: KnowledgeDocument }) {
           variant="ghost"
           size="icon"
           className="size-8 text-muted-foreground"
-          aria-label={`Actions for ${document.name}`}
+          aria-label={`Ações para ${document.name}`}
         >
           <MoreHorizontal />
         </Button>
@@ -84,23 +86,23 @@ function DocumentActions({ document }: { document: KnowledgeDocument }) {
         <DropdownMenuItem asChild>
           <Link to="/documents/$documentId" params={{ documentId: document.id }}>
             <Eye />
-            View document
+            Visualizar documento
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link to="/assistant" search={{ document: document.id }}>
             <MessageSquareText />
-            Ask DelMind
+            Perguntar ao DelMind
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => downloadDocument(document)}>
           <Download />
-          Download
+          Baixar
         </DropdownMenuItem>
         {document.status === "failed" && (
           <DropdownMenuItem onClick={() => retry.mutate(document.id)}>
             <RotateCcw />
-            Retry processing
+            Tentar processar novamente
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator />
@@ -109,7 +111,7 @@ function DocumentActions({ document }: { document: KnowledgeDocument }) {
           onClick={() => remove.mutate(document.id)}
         >
           <Trash2 />
-          Remove
+          Remover
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -148,7 +150,7 @@ export function DocumentList({
                   {document.name}
                 </Link>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {document.size} · {document.pages} pages
+                  {document.size} · {document.pages} {document.pages === 1 ? "página" : "páginas"}
                 </p>
               </div>
               <DocumentActions document={document} />
@@ -173,13 +175,13 @@ export function DocumentList({
       <Table>
         <TableHeader>
           <TableRow className="bg-secondary/25 hover:bg-secondary/25">
-            <TableHead className="min-w-72 pl-5 text-[11px]">Name</TableHead>
+            <TableHead className="min-w-72 pl-5 text-[11px]">Nome</TableHead>
             <TableHead className="text-[11px]">Status</TableHead>
-            <TableHead className="text-[11px]">Collection</TableHead>
-            <TableHead className="text-[11px]">Size</TableHead>
-            <TableHead className="text-[11px]">Uploaded</TableHead>
+            <TableHead className="text-[11px]">Coleção</TableHead>
+            <TableHead className="text-[11px]">Tamanho</TableHead>
+            <TableHead className="text-[11px]">Enviado em</TableHead>
             <TableHead className="w-12">
-              <span className="sr-only">Actions</span>
+              <span className="sr-only">Ações</span>
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -198,7 +200,8 @@ export function DocumentList({
                       {document.name}
                     </Link>
                     <p className="mt-1 text-[11px] text-muted-foreground">
-                      {document.pages} pages · {document.fileType}
+                      {document.pages} {document.pages === 1 ? "página" : "páginas"} ·{" "}
+                      {document.fileType}
                     </p>
                   </div>
                 </div>

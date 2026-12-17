@@ -6,8 +6,8 @@ import { pageHead } from "@/lib/metadata";
 export const Route = createFileRoute("/register")({
   head: () =>
     pageHead(
-      "Create profile | DelMind",
-      "Create a local demo profile for the DelMind document intelligence workspace.",
+      "Criar perfil | DelMind",
+      "Crie um perfil local de demonstração para o espaço de inteligência documental DelMind.",
     ),
   component: RegisterPage,
 });
@@ -15,13 +15,13 @@ export const Route = createFileRoute("/register")({
 function RegisterPage() {
   return (
     <AuthLayout
-      title="Start with DelMind"
-      description="Set up your local demo profile and explore document intelligence."
+      title="Comece com o DelMind"
+      description="Configure seu perfil local de demonstração e explore a inteligência documental."
       footer={
         <>
-          Already have a profile?{" "}
+          Já tem um perfil?{" "}
           <Link to="/login" className="font-medium text-primary hover:underline">
-            Sign in
+            Entrar
           </Link>
         </>
       }

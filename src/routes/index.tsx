@@ -39,8 +39,8 @@ export const Route = createFileRoute("/")({
     ]),
   head: () =>
     pageHead(
-      "Dashboard | DelMind",
-      "See document processing, recent activity, and jump back into your DelMind workspace.",
+      "Visão geral | DelMind",
+      "Acompanhe o processamento de documentos, a atividade recente e retome o trabalho no seu espaço DelMind.",
     ),
   component: Dashboard,
   errorComponent: RouteError,
@@ -64,37 +64,37 @@ function Dashboard() {
   const failed = documents.filter((document) => document.status === "failed").length;
   const stats = [
     {
-      label: "Total documents",
+      label: "Total de documentos",
       value: documents.length,
-      detail: `${documents.length} in your workspace`,
+      detail: `${documents.length} no seu espaço`,
       icon: Files,
       tone: "bg-primary/10 text-primary",
     },
     {
-      label: "Processed",
+      label: "Processados",
       value: completed,
-      detail: "Ready to search",
+      detail: "Prontos para pesquisa",
       icon: CheckCircle2,
       tone: "bg-success/10 text-success",
     },
     {
-      label: "Processing",
+      label: "Processando",
       value: processing,
-      detail: "Usually under 2 min",
+      detail: "Geralmente em menos de 2 min",
       icon: Clock3,
       tone: "bg-warning/10 text-warning",
     },
     {
-      label: "Needs attention",
+      label: "Precisam de atenção",
       value: failed,
-      detail: failed ? "Retry processing" : "Everything looks good",
+      detail: failed ? "Tentar processar novamente" : "Tudo certo por aqui",
       icon: XCircle,
       tone: "bg-destructive/10 text-destructive",
     },
     {
-      label: "Conversations",
+      label: "Conversas",
       value: conversations.length,
-      detail: "Across your documents",
+      detail: "Em todos os seus documentos",
       icon: MessageSquareText,
       tone: "bg-info/10 text-info",
     },
@@ -103,27 +103,27 @@ function Dashboard() {
   return (
     <div className="mx-auto max-w-[1600px] px-4 py-7 sm:px-6 lg:px-8 lg:py-8">
       <PageHeader
-        eyebrow="Workspace overview"
-        title="Welcome back, Delciane"
-        description="Your knowledge base is up to date. Pick up where you left off or ask something new."
+        eyebrow="Visão geral do espaço"
+        title="Olá, Delciane"
+        description="Sua base de conhecimento está atualizada. Continue de onde parou ou faça uma nova pergunta."
         actions={
           <>
             <Button asChild variant="outline" className="hidden sm:inline-flex">
               <Link to="/assistant">
                 <Sparkles />
-                Ask DelMind
+                Perguntar ao DelMind
               </Link>
             </Button>
             <Button onClick={() => setUploadOpen(true)}>
               <Plus />
-              Upload document
+              Enviar documento
             </Button>
           </>
         }
       />
 
       <section
-        aria-label="Workspace metrics"
+        aria-label="Métricas do espaço de trabalho"
         className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5"
       >
         {stats.map((stat) => (
@@ -149,14 +149,14 @@ function Dashboard() {
         <section className="min-w-0 overflow-hidden rounded-lg border bg-card">
           <div className="flex items-center justify-between border-b px-5 py-4">
             <div>
-              <h2 className="font-display text-sm font-semibold">Recent documents</h2>
+              <h2 className="font-display text-sm font-semibold">Documentos recentes</h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                Recently added to your knowledge base
+                Adicionados recentemente à sua base de conhecimento
               </p>
             </div>
             <Button asChild variant="ghost" size="sm" className="text-xs text-muted-foreground">
               <Link to="/documents" activeOptions={{ exact: true }}>
-                View all
+                Ver todos
                 <ArrowRight />
               </Link>
             </Button>
@@ -196,17 +196,18 @@ function Dashboard() {
             <div className="flex items-center gap-2 text-primary">
               <Sparkles className="size-4" />
               <span className="text-[11px] font-semibold uppercase tracking-[0.12em]">
-                DelMind AI
+                IA DelMind
               </span>
             </div>
             <h2 className="mt-4 font-display text-lg font-semibold leading-7 tracking-tight">
-              What would you like to understand?
+              O que você gostaria de entender?
             </h2>
             <p className="mt-2 text-xs leading-5 text-muted-foreground">
-              Ask across your documents and get an answer with direct, page-level evidence.
+              Pergunte em todos os seus documentos e receba uma resposta com evidências diretas,
+              página por página.
             </p>
             <div className="mt-4 space-y-2">
-              {["Summarize my Q3 strategy", "Compare customer research themes"].map(
+              {["Resuma minha estratégia do Q3", "Compare os temas das pesquisas com clientes"].map(
                 (suggestion) => (
                   <Link
                     key={suggestion}
@@ -221,16 +222,16 @@ function Dashboard() {
             </div>
             <Button asChild className="mt-4 w-full">
               <Link to="/assistant">
-                Start a conversation
+                Iniciar uma conversa
                 <ArrowRight />
               </Link>
             </Button>
           </section>
           <section className="rounded-lg border bg-card p-5">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-sm font-semibold">Knowledge base</h2>
+              <h2 className="font-display text-sm font-semibold">Base de conhecimento</h2>
               <Link to="/collections" className="text-[11px] font-medium text-primary">
-                Manage
+                Gerenciar
               </Link>
             </div>
             <div className="mt-4 space-y-4">
@@ -271,9 +272,9 @@ function Dashboard() {
       <section className="mt-6 rounded-lg border bg-card">
         <div className="flex items-center justify-between border-b px-5 py-4">
           <div>
-            <h2 className="font-display text-sm font-semibold">Recent activity</h2>
+            <h2 className="font-display text-sm font-semibold">Atividade recente</h2>
             <p className="mt-1 text-xs text-muted-foreground">
-              The latest events in your workspace
+              Os eventos mais recentes do seu espaço
             </p>
           </div>
           <History className="size-4 text-muted-foreground" />
@@ -301,7 +302,7 @@ function Dashboard() {
       </section>
       <p className="mt-5 text-center text-[11px] text-muted-foreground/70">
         <FileText className="mr-1 inline size-3" />
-        Demo workspace · Sample data stays in this browser session
+        Espaço de demonstração · Os dados de exemplo ficam nesta sessão do navegador
       </p>
       <UploadDialog open={uploadOpen} onOpenChange={setUploadOpen} />
     </div>

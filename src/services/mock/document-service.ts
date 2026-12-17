@@ -16,7 +16,7 @@ function fileType(name: string): KnowledgeDocument["fileType"] {
 
 function formatSize(bytes: number) {
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`;
 }
 
 export const mockDocumentService: DocumentService = {
@@ -29,10 +29,10 @@ export const mockDocumentService: DocumentService = {
   },
   async upload({ file, collectionId }: UploadDocumentInput) {
     const collectionNames: Record<string, string> = {
-      strategy: "Product Strategy",
-      research: "Customer Research",
-      legal: "Legal & Compliance",
-      operations: "Team Operations",
+      strategy: "Estratégia de Produto",
+      research: "Pesquisa com Clientes",
+      legal: "Jurídico e Conformidade",
+      operations: "Operações da Equipe",
     };
     const document: KnowledgeDocument = {
       id: `upload-${crypto.randomUUID()}`,
@@ -43,11 +43,11 @@ export const mockDocumentService: DocumentService = {
       uploadedAt: new Date().toISOString(),
       status: "processing",
       collectionId,
-      collectionName: collectionNames[collectionId] ?? "Product Strategy",
+      collectionName: collectionNames[collectionId] ?? "Estratégia de Produto",
       pages: 1,
       author: "Delciane Souza",
       summary:
-        "Your file is being prepared for search. This local demo does not send the file to a server.",
+        "Seu arquivo está sendo preparado para pesquisa. Esta demonstração local não envia o arquivo para um servidor.",
       fileUrl: URL.createObjectURL(file),
     };
     documents = [document, ...documents];

@@ -21,7 +21,7 @@ export const mockChatService = {
   async create() {
     const conversation: Conversation = {
       id: `conv-${crypto.randomUUID()}`,
-      title: "New conversation",
+      title: "Nova conversa",
       updatedAt: new Date().toISOString(),
       documentIds: ["doc-strategy", "doc-atlas", "doc-market"],
       messages: [],
@@ -35,33 +35,38 @@ export const mockChatService = {
   async sendMessage({ conversationId, content, documentIds }: SendMessageInput) {
     await wait(1100);
     const conversation = conversations.find((item) => item.id === conversationId);
-    if (!conversation) throw new Error("Conversation not found");
+    if (!conversation) throw new Error("Conversa não encontrada");
 
-    const isRenewalQuestion = /renew|termination|northstar|agreement/i.test(content);
-    const isResearchQuestion = /research|customer|enterprise|buyer/i.test(content);
+    const isRenewalQuestion = /renew|termination|northstar|agreement|renova|rescisi|contrato/i.test(
+      content,
+    );
+    const isResearchQuestion =
+      /research|customer|enterprise|buyer|pesquisa|cliente|empresa|corporativ|comprador/i.test(
+        content,
+      );
     const answer: ChatMessage = isRenewalQuestion
       ? {
           id: `msg-${crypto.randomUUID()}`,
           role: "assistant",
           content:
-            "The Northstar agreement renews automatically for **successive 12-month terms**. Either party must give written notice at least **60 days before the current term ends**.\n\nThe agreement also includes a 30-day cure period for material breaches. Review the cited clauses before making a contractual decision.",
+            "O contrato da Northstar é renovado automaticamente por **períodos sucessivos de 12 meses**. Qualquer uma das partes deve avisar por escrito com pelo menos **60 dias de antecedência do fim do período vigente**.\n\nO contrato também prevê 30 dias para corrigir violações relevantes. Revise as cláusulas citadas antes de tomar uma decisão contratual.",
           createdAt: new Date().toISOString(),
           citations: [
             {
               id: `cite-${crypto.randomUUID()}`,
               documentId: "doc-agreement",
-              documentName: "Vendor Agreement — Northstar.pdf",
+              documentName: "Contrato de Fornecedor — Northstar.pdf",
               page: 8,
               excerpt:
-                "This Agreement automatically renews for successive twelve (12) month terms unless either party provides written notice at least sixty (60) days prior to renewal.",
+                "Este Contrato é renovado automaticamente por períodos sucessivos de doze (12) meses, salvo se uma das partes apresentar aviso por escrito com pelo menos sessenta (60) dias de antecedência da renovação.",
             },
             {
               id: `cite-${crypto.randomUUID()}`,
               documentId: "doc-agreement",
-              documentName: "Vendor Agreement — Northstar.pdf",
+              documentName: "Contrato de Fornecedor — Northstar.pdf",
               page: 14,
               excerpt:
-                "A material breach may be remedied within thirty (30) days of written notice before termination takes effect.",
+                "Uma violação relevante pode ser corrigida em até trinta (30) dias após o aviso por escrito, antes que a rescisão entre em vigor.",
             },
           ],
         }
@@ -70,24 +75,24 @@ export const mockChatService = {
             id: `msg-${crypto.randomUUID()}`,
             role: "assistant",
             content:
-              "Across the research, enterprise buyers consistently prioritize **three things**:\n\n- **Verifiability:** answers must lead to inspectable source passages.\n- **Control:** teams need clear document permissions and retention policies.\n- **Fit:** the product should support existing document workflows rather than replace them.\n\nThe market analysis suggests that trustworthy retrieval is becoming a baseline expectation, not a differentiator.",
+              "Nas pesquisas, compradores corporativos priorizam consistentemente **três aspectos**:\n\n- **Verificabilidade:** as respostas devem levar a trechos das fontes que possam ser inspecionados.\n- **Controle:** as equipes precisam de permissões claras para documentos e políticas de retenção.\n- **Compatibilidade:** o produto deve apoiar os fluxos de trabalho existentes, não substituí-los.\n\nA análise de mercado indica que uma recuperação confiável de informações está se tornando uma expectativa básica, não um diferencial.",
             createdAt: new Date().toISOString(),
             citations: [
               {
                 id: `cite-${crypto.randomUUID()}`,
                 documentId: "doc-interviews",
-                documentName: "Enterprise Interview Notes.txt",
+                documentName: "Notas de Entrevistas Corporativas.txt",
                 page: 3,
                 excerpt:
-                  "Participants repeatedly described citations and source inspection as prerequisites for using generated answers in daily work.",
+                  "Os participantes repetidamente descreveram citações e inspeção de fontes como pré-requisitos para usar respostas geradas no trabalho diário.",
               },
               {
                 id: `cite-${crypto.randomUUID()}`,
                 documentId: "doc-market",
-                documentName: "AI Market Landscape.pdf",
+                documentName: "Panorama do Mercado de IA.pdf",
                 page: 18,
                 excerpt:
-                  "Enterprise evaluation criteria increasingly emphasize administrative controls, security review readiness, and interoperability.",
+                  "Os critérios de avaliação corporativa enfatizam cada vez mais controles administrativos, preparação para análises de segurança e interoperabilidade.",
               },
             ],
           }
@@ -95,32 +100,32 @@ export const mockChatService = {
             id: `msg-${crypto.randomUUID()}`,
             role: "assistant",
             content:
-              "The Q3 strategy centers on **three connected priorities**:\n\n1. **Trustworthy answers** with direct, page-level citations.\n2. **Frictionless capture** for uploading, processing, and organizing documents.\n3. **Team-ready collaboration** that preserves source context.\n\nThe recommended leading indicators are **citation coverage** and **answer usefulness**. Atlas reinforces this with a requirement to move directly from an answer to its source passage.",
+              "A estratégia do Q3 concentra-se em **três prioridades conectadas**:\n\n1. **Respostas confiáveis** com citações diretas, página por página.\n2. **Captura sem atrito** para enviar, processar e organizar documentos.\n3. **Colaboração pronta para equipes** que preserva o contexto das fontes.\n\nOs indicadores recomendados são **cobertura de citações** e **utilidade das respostas**. O Atlas reforça isso ao exigir acesso direto de uma resposta ao trecho de origem.",
             createdAt: new Date().toISOString(),
             citations: [
               {
                 id: `cite-${crypto.randomUUID()}`,
                 documentId: "doc-strategy",
-                documentName: "Q3 Product Strategy.pdf",
+                documentName: "Estratégia de Produto Q3.pdf",
                 page: 6,
                 excerpt:
-                  "Our Q3 strategy focuses on three connected priorities: trustworthy answers, frictionless knowledge capture, and team-ready collaboration.",
+                  "Nossa estratégia do Q3 concentra-se em três prioridades conectadas: respostas confiáveis, captura de conhecimento sem atrito e colaboração pronta para equipes.",
               },
               {
                 id: `cite-${crypto.randomUUID()}`,
                 documentId: "doc-strategy",
-                documentName: "Q3 Product Strategy.pdf",
+                documentName: "Estratégia de Produto Q3.pdf",
                 page: 12,
                 excerpt:
-                  "Citation coverage and answer usefulness are our primary quality measures.",
+                  "A cobertura de citações e a utilidade das respostas são nossas principais medidas de qualidade.",
               },
               {
                 id: `cite-${crypto.randomUUID()}`,
                 documentId: "doc-atlas",
-                documentName: "Product Requirements — Atlas.docx",
+                documentName: "Requisitos de Produto — Atlas.docx",
                 page: 4,
                 excerpt:
-                  "Teams must move from a cited answer to the underlying passage without losing conversation context.",
+                  "As equipes devem poder ir de uma resposta citada ao trecho de origem sem perder o contexto da conversa.",
               },
             ],
           };

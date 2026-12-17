@@ -18,7 +18,7 @@ export async function apiClient<T>(path: string, init?: RequestInit): Promise<T>
   });
 
   if (!response.ok) {
-    throw new ApiError("The API request could not be completed.", response.status);
+    throw new ApiError("Não foi possível concluir a solicitação à API.", response.status);
   }
 
   return response.json() as Promise<T>;

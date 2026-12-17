@@ -36,14 +36,14 @@ import {
 } from "@/components/ui/sidebar";
 
 const mainItems = [
-  { title: "Dashboard", url: "/", icon: LayoutDashboard },
-  { title: "My Documents", url: "/documents", icon: Files },
-  { title: "Collections", url: "/collections", icon: FolderClosed },
+  { title: "Visão geral", url: "/", icon: LayoutDashboard },
+  { title: "Meus documentos", url: "/documents", icon: Files },
+  { title: "Coleções", url: "/collections", icon: FolderClosed },
 ];
 
 const intelligenceItems = [
-  { title: "AI Assistant", url: "/assistant", icon: MessageSquareText },
-  { title: "Conversation History", url: "/conversations", icon: History },
+  { title: "Assistente de IA", url: "/assistant", icon: MessageSquareText },
+  { title: "Histórico de conversas", url: "/conversations", icon: History },
 ];
 
 export function AppSidebar() {
@@ -74,7 +74,7 @@ export function AppSidebar() {
       <SidebarHeader className="h-16 justify-center border-b border-sidebar-border px-4 group-data-[collapsible=icon]:px-2">
         <Link
           to="/"
-          aria-label="DelMind dashboard"
+          aria-label="Visão geral do DelMind"
           className="w-fit rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Logo compact={collapsed} />
@@ -83,7 +83,7 @@ export function AppSidebar() {
       <SidebarContent className="px-2 py-4">
         <SidebarGroup className="p-0">
           <SidebarGroupLabel className="px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground/70">
-            Workspace
+            Espaço de trabalho
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>{renderItems(mainItems)}</SidebarMenu>
@@ -91,7 +91,7 @@ export function AppSidebar() {
         </SidebarGroup>
         <SidebarGroup className="mt-3 p-0">
           <SidebarGroupLabel className="px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground/70">
-            Intelligence
+            Inteligência
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>{renderItems(intelligenceItems)}</SidebarMenu>
@@ -104,12 +104,12 @@ export function AppSidebar() {
                 <SidebarMenuButton
                   asChild
                   isActive={isActive("/settings")}
-                  tooltip="Settings"
+                  tooltip="Configurações"
                   className="h-10 px-3 text-[13px] text-sidebar-foreground/70"
                 >
                   <Link to="/settings" onClick={() => setOpenMobile(false)}>
                     <Settings className="size-[17px]" />
-                    <span>Settings</span>
+                    <span>Configurações</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -118,15 +118,15 @@ export function AppSidebar() {
         </SidebarGroup>
         <div className="mx-2 mt-6 rounded-lg border border-sidebar-border bg-sidebar-accent/45 p-3 group-data-[collapsible=icon]:hidden">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium">Storage</span>
-            <span className="text-muted-foreground">18.2 / 50 GB</span>
+            <span className="font-medium">Armazenamento</span>
+            <span className="text-muted-foreground">18,2 / 50 GB</span>
           </div>
           <Progress value={36} className="mt-3 h-1.5 bg-secondary" />
           <Link
             to="/settings"
             className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-primary hover:text-primary/80"
           >
-            <Sparkles className="size-3" /> Manage workspace
+            <Sparkles className="size-3" /> Gerenciar espaço
           </Link>
         </div>
       </SidebarContent>
@@ -143,7 +143,7 @@ export function AppSidebar() {
               <span className="min-w-0 flex-1 text-left group-data-[collapsible=icon]:hidden">
                 <span className="block truncate text-xs font-medium">Delciane Souza</span>
                 <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">
-                  Northstar workspace
+                  Espaço Northstar
                 </span>
               </span>
               <ChevronUp className="size-3.5 text-muted-foreground group-data-[collapsible=icon]:hidden" />
@@ -153,14 +153,14 @@ export function AppSidebar() {
             <DropdownMenuItem asChild>
               <Link to="/settings">
                 <Settings />
-                Profile & settings
+                Perfil e configurações
               </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
               <Link to="/login">
                 <LogOut />
-                Sign out of demo
+                Sair da demonstração
               </Link>
             </DropdownMenuItem>
           </DropdownMenuContent>
