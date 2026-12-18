@@ -20,7 +20,9 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { toast } from "sonner";
 import type { Citation, ChatMessage, Conversation, KnowledgeDocument } from "@/types";
-import { mockChatService } from "@/services/mock/chat-service";
+import { chatService } from "@/services/chat-service";
+import { isDemoMode } from "@/services/config";
+import { errorMessage } from "@/services/api/client";
 import {
   conversationQueryOptions,
   conversationsQueryOptions,
@@ -265,14 +267,14 @@ export function ChatWorkspace({
   const completedDocuments = documents.filter((document) => document.status === "completed");
 
   const createConversation = useMutation({
-    mutationFn: mockChatService.create,
+    mutationFn: chatService.create,
     onSuccess: async (next) => {
       await queryClient.invalidateQueries({ queryKey: ["conversations"] });
       onSelectConversation(next.id);
     },
   });
   const send = useMutation({
-    mutationFn: mockChatService.sendMessage,
+    mutationFn: chatService.sendMessage,
     onSuccess: async () => {
       setPendingQuestion("");
       await Promise.all([

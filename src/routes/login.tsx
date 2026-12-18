@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { LoginForm } from "@/components/auth/auth-forms";
+import { isDemoMode } from "@/services/config";
 import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/login")({
@@ -21,7 +22,7 @@ function LoginPage() {
         <>
           Novo no DelMind?{" "}
           <Link to="/register" className="font-medium text-primary hover:underline">
-            Criar um perfil de demonstração
+            {isDemoMode ? "Criar um perfil de demonstração" : "Criar conta"}
           </Link>
         </>
       }

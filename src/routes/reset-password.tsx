@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { ResetPasswordForm } from "@/components/auth/auth-forms";
+import { isDemoMode } from "@/services/config";
 import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/reset-password")({
@@ -16,7 +17,11 @@ function ResetPasswordPage() {
   return (
     <AuthLayout
       title="Escolha uma nova senha"
-      description="Use pelo menos oito caracteres. Esta demonstração valida o formulário sem alterar uma conta."
+      description={
+        isDemoMode
+          ? "Use pelo menos oito caracteres. Esta demonstração valida o formulário sem alterar uma conta."
+          : "Use o link de recuperação recebido para definir uma nova senha."
+      }
       footer={
         <Link to="/login" className="font-medium text-primary hover:underline">
           Voltar para entrar

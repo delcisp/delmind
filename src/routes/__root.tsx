@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
+  redirect,
   Link,
   createRootRouteWithContext,
   useRouter,
@@ -13,6 +14,9 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ThemeProvider } from "@/hooks/use-theme";
 import { AppFrame } from "@/components/layout/app-frame";
+import { authService } from "@/services/auth-service";
+import { isDemoMode } from "@/services/config";
+import { LoadingState } from "@/components/shared/data-state";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -71,6 +75,21 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  ssr: isDemoMode,
+  beforeLoad: async ({ context, location }) => {
+    const publicRoutes = ["/login", "/register", "/forgot-password", "/reset-password"];
+    if (isDemoMode) return { user: await authService.me() };
+    if (publicRoutes.includes(location.pathname)) return { user: null };
+    const user = await context.queryClient.fetchQuery({
+      queryKey: ["session"],
+      queryFn: () => authService.me(),
+      staleTime: 30_000,
+      retry: false,
+    });
+    if (!user) throw redirect({ to: "/login" });
+    return { user };
+  },
+  pendingComponent: LoadingState,
   head: () => ({
     meta: [
       { charSet: "utf-8" },

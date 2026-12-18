@@ -14,7 +14,7 @@ export interface KnowledgeDocument {
   pages: number;
   summary: string;
   author: string;
-  fileUrl?: string;
+  fileUrl?: string | undefined;
 }
 
 export interface DocumentCollection {
@@ -39,7 +39,7 @@ export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   createdAt: string;
-  citations?: Citation[];
+  citations?: Citation[] | undefined;
 }
 
 export interface Conversation {
@@ -67,4 +67,22 @@ export interface SendMessageInput {
   conversationId: string;
   content: string;
   documentIds: string[];
+}
+
+export interface UserProfile {
+  id: string;
+  name: string;
+  email: string;
+  workspace?: string | undefined;
+}
+export interface LoginInput {
+  email: string;
+  password: string;
+}
+export interface RegisterInput extends LoginInput {
+  name: string;
+}
+export interface UploadOptions {
+  signal?: AbortSignal;
+  onProgress?: (percent: number) => void;
 }

@@ -1,43 +1,51 @@
 import { queryOptions } from "@tanstack/react-query";
-import { mockActivity } from "@/data/mock-data";
+import { dashboardService } from "@/services/dashboard-service";
+import { userService } from "@/services/user-service";
+import { isDemoMode } from "@/services/config";
 import { collectionService } from "@/services/collection-service";
 import { documentService } from "@/services/document-service";
-import { mockChatService } from "@/services/mock/chat-service";
+import { chatService } from "@/services/chat-service";
 
 export const documentsQueryOptions = queryOptions({
   queryKey: ["documents"],
   queryFn: () => documentService.list(),
-  staleTime: Number.POSITIVE_INFINITY,
+  staleTime: isDemoMode ? Number.POSITIVE_INFINITY : 0,
 });
 
 export const documentQueryOptions = (id: string) =>
   queryOptions({
     queryKey: ["documents", id],
     queryFn: () => documentService.get(id),
-    staleTime: Number.POSITIVE_INFINITY,
+    staleTime: isDemoMode ? Number.POSITIVE_INFINITY : 0,
   });
 
 export const collectionsQueryOptions = queryOptions({
   queryKey: ["collections"],
   queryFn: () => collectionService.list(),
-  staleTime: Number.POSITIVE_INFINITY,
+  staleTime: isDemoMode ? Number.POSITIVE_INFINITY : 0,
 });
 
 export const conversationsQueryOptions = queryOptions({
   queryKey: ["conversations"],
-  queryFn: () => mockChatService.list(),
-  staleTime: Number.POSITIVE_INFINITY,
+  queryFn: () => chatService.list(),
+  staleTime: isDemoMode ? Number.POSITIVE_INFINITY : 0,
 });
 
 export const conversationQueryOptions = (id: string) =>
   queryOptions({
     queryKey: ["conversations", id],
-    queryFn: () => mockChatService.get(id),
-    staleTime: Number.POSITIVE_INFINITY,
+    queryFn: () => chatService.get(id),
+    staleTime: isDemoMode ? Number.POSITIVE_INFINITY : 0,
   });
 
 export const activityQueryOptions = queryOptions({
   queryKey: ["activity"],
-  queryFn: async () => mockActivity,
-  staleTime: Number.POSITIVE_INFINITY,
+  queryFn: () => dashboardService.activity(),
+  staleTime: isDemoMode ? Number.POSITIVE_INFINITY : 0,
+});
+
+export const profileQueryOptions = queryOptions({
+  queryKey: ["profile"],
+  queryFn: () => userService.get(),
+  staleTime: isDemoMode ? Number.POSITIVE_INFINITY : 0,
 });

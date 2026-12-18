@@ -1,9 +1,8 @@
-# DelMind frontend foundation
+# Auditoria incremental do DelMind
 
-- [x] Establish typed demo services and API boundary
-- [x] Build design system, responsive shell, and navigation
-- [x] Build dashboard and document management
-- [x] Build cited AI chat and document viewer
-- [x] Build collections, history, settings, and authentication screens
-- [x] Verify navigation, responsive behavior, and TypeScript checks
-- [x] Translate the complete application experience to Brazilian Portuguese
+- [ ] Centralizar configuração demo/API, cliente HTTP e serviços tipados
+- [ ] Preparar sessão, autenticação, perfil e proteção de páginas sem backend próprio
+- [ ] Revisar upload múltiplo, validação, cancelamento e estados individuais
+- [ ] Revisar documentos, coleções, chat e estados de erro sem mocks no modo API
+- [ ] Executar testes, lint, TypeScript, produção e verificação no navegador
+- [ ] Registrar relatório de alterações e pendências de contrato da API

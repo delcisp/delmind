@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { RegisterForm } from "@/components/auth/auth-forms";
+import { isDemoMode } from "@/services/config";
 import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/register")({
@@ -16,7 +17,11 @@ function RegisterPage() {
   return (
     <AuthLayout
       title="Comece com o DelMind"
-      description="Configure seu perfil local de demonstração e explore a inteligência documental."
+      description={
+        isDemoMode
+          ? "Configure seu perfil local de demonstração e explore a inteligência documental."
+          : "Crie sua conta na API do DelMind."
+      }
       footer={
         <>
           Já tem um perfil?{" "}

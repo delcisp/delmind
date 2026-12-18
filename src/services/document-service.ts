@@ -1,13 +1,17 @@
-import type { KnowledgeDocument, UploadDocumentInput } from "@/types";
+import type { KnowledgeDocument, UploadDocumentInput, UploadOptions } from "@/types";
+import { selectService } from "./config";
+import { httpDocumentService } from "./api/document-service";
 import { mockDocumentService } from "@/services/mock/document-service";
 
 export interface DocumentService {
   list(): Promise<KnowledgeDocument[]>;
   get(id: string): Promise<KnowledgeDocument | undefined>;
-  upload(input: UploadDocumentInput): Promise<KnowledgeDocument>;
+  upload(input: UploadDocumentInput, options?: UploadOptions): Promise<KnowledgeDocument>;
   remove(id: string): Promise<void>;
   retry(id: string): Promise<void>;
 }
 
-// Explicit demo adapter. Replace this export with the HTTP adapter when the API is ready.
-export const documentService: DocumentService = mockDocumentService;
+export const documentService = selectService<DocumentService>(
+  mockDocumentService,
+  httpDocumentService,
+);

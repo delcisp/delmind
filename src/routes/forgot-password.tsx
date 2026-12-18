@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { RecoveryForm } from "@/components/auth/auth-forms";
+import { isDemoMode } from "@/services/config";
 import { pageHead } from "@/lib/metadata";
 
 export const Route = createFileRoute("/forgot-password")({
@@ -16,7 +17,7 @@ function ForgotPasswordPage() {
   return (
     <AuthLayout
       title="Redefina sua senha"
-      description="Informe seu e-mail para experimentar a recuperação de conta."
+      description="Informe seu e-mail para solicitar a recuperação de conta."
       footer={
         <>
           Lembrou sua senha?{" "}

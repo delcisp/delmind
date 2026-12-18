@@ -1,9 +1,9 @@
-import { useRef, useState, type DragEvent } from "react";
-import { FileCheck2, FileUp, LoaderCircle, UploadCloud, X } from "lucide-react";
-import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { toast } from "sonner";
+import { useRef, useState } from "react";
+import { FileUp, LoaderCircle, UploadCloud, X } from "lucide-react";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { collectionsQueryOptions } from "@/lib/queries";
-import { documentService } from "@/services/document-service";
+import { isDemoMode } from "@/services/config";
+import { useDocumentUploads } from "@/hooks/use-document-uploads";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -14,7 +14,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { validateDocumentFile } from "@/lib/document-rules";
+import { Progress } from "@/components/ui/progress";
 import {
   Select,
   SelectContent,
@@ -22,7 +22,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-
 export function UploadDialog({
   open,
   onOpenChange,
@@ -31,56 +30,38 @@ export function UploadDialog({
   onOpenChange: (open: boolean) => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [file, setFile] = useState<File | null>(null);
-  const [collectionId, setCollectionId] = useState("strategy");
-  const [error, setError] = useState("");
+  const [collectionId, setCollectionId] = useState("");
   const [dragging, setDragging] = useState(false);
-  const queryClient = useQueryClient();
   const { data: collections } = useSuspenseQuery(collectionsQueryOptions);
-
-  const upload = useMutation({
-    mutationFn: documentService.upload,
-    onSuccess: async (document) => {
-      await queryClient.invalidateQueries({ queryKey: ["documents"] });
-      toast.success("Envio iniciado", {
-        description: `${document.name} está sendo processado nesta demonstração.`,
-      });
-      setFile(null);
-      onOpenChange(false);
-    },
-    onError: () =>
-      toast.error("Falha no envio", {
-        description: "A demonstração local não conseguiu adicionar este arquivo. Tente novamente.",
-      }),
-  });
-
-  const selectFile = (nextFile?: File) => {
-    if (!nextFile) return;
-    const validationError = validateDocumentFile(nextFile);
-    if (validationError) {
-      setError(validationError);
-      return;
-    }
-    setError("");
-    setFile(nextFile);
+  const uploads = useDocumentUploads();
+  const selectedCollection = collections.some((item) => item.id === collectionId)
+    ? collectionId
+    : (collections[0]?.id ?? "");
+  const close = (next: boolean) => {
+    if (!next) uploads.reset();
+    onOpenChange(next);
   };
-
-  const onDrop = (event: DragEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    setDragging(false);
-    selectFile(event.dataTransfer.files[0]);
-  };
-
+  const ready = uploads.items.some(
+    (item) =>
+      item.state !== "done" &&
+      ![
+        "O arquivo está vazio.",
+        "Escolha um arquivo PDF, DOCX ou TXT.",
+        "Os arquivos devem ter no máximo 25 MB.",
+        "O tipo MIME não corresponde à extensão do arquivo.",
+      ].includes(item.error),
+  );
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={close}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle className="font-display text-xl">
             Adicione à sua base de conhecimento
           </DialogTitle>
           <DialogDescription>
-            Envie um documento para torná-lo pesquisável. Os arquivos ficam nesta sessão do
-            navegador.
+            {isDemoMode
+              ? "Demonstração: os arquivos ficam nesta sessão. O progresso e o processamento são simulados."
+              : "Envie arquivos à API. O processamento só será confirmado pelo servidor."}
           </DialogDescription>
         </DialogHeader>
         <div
@@ -90,67 +71,101 @@ export function UploadDialog({
             setDragging(true);
           }}
           onDragLeave={() => setDragging(false)}
-          onDrop={onDrop}
+          onDrop={(event) => {
+            event.preventDefault();
+            setDragging(false);
+            if (!uploads.isPending) uploads.select(Array.from(event.dataTransfer.files));
+          }}
         >
           <input
             ref={inputRef}
             type="file"
+            multiple
             accept=".pdf,.docx,.txt"
             className="sr-only"
             aria-label="Escolher documento"
-            onChange={(event) => selectFile(event.target.files?.[0])}
+            disabled={uploads.isPending}
+            onChange={(event) => {
+              uploads.select(Array.from(event.target.files ?? []));
+              event.target.value = "";
+            }}
           />
-          {file ? (
-            <div className="flex items-center gap-3 text-left">
-              <div className="grid size-11 shrink-0 place-items-center rounded-lg bg-success/10 text-success">
-                <FileCheck2 className="size-5" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">{file.name}</p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {(file.size / (1024 * 1024)).toFixed(2).replace(".", ",")} MB · Pronto para enviar
-                </p>
-              </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Remover arquivo selecionado"
-                onClick={() => setFile(null)}
-              >
-                <X />
-              </Button>
-            </div>
-          ) : (
-            <>
-              <div className="mx-auto grid size-11 place-items-center rounded-lg border bg-background text-primary">
-                <UploadCloud className="size-5" />
-              </div>
-              <p className="mt-4 text-sm font-medium">Arraste seu documento para cá</p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                PDF, DOCX ou TXT · Máximo de 25 MB
-              </p>
-              <Button
-                variant="outline"
-                size="sm"
-                className="mt-4"
-                onClick={() => inputRef.current?.click()}
-              >
-                <FileUp />
-                Escolher arquivo
-              </Button>
-            </>
-          )}
+          <UploadCloud className="mx-auto size-6 text-primary" />
+          <p className="mt-3 text-sm font-medium">Arraste seus documentos para cá</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            PDF, DOCX ou TXT · Máximo de 25 MB por arquivo
+          </p>
+          <Button
+            variant="outline"
+            size="sm"
+            className="mt-4"
+            disabled={uploads.isPending}
+            onClick={() => inputRef.current?.click()}
+          >
+            <FileUp />
+            Escolher arquivos
+          </Button>
         </div>
-        {error && (
+        {uploads.selectionError && (
           <p role="alert" className="text-xs text-destructive">
-            {error}
+            {uploads.selectionError}
           </p>
         )}
+        <div className="max-h-60 space-y-3 overflow-auto" aria-live="polite">
+          {uploads.items.map((item) => (
+            <div key={item.key} className="rounded-md border p-3">
+              <div className="flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">{item.file.name}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {item.file.name.split(".").pop()?.toUpperCase()} ·{" "}
+                    {(item.file.size / (1024 * 1024)).toFixed(2).replace(".", ",")} MB ·{" "}
+                    {item.state === "done"
+                      ? "Enviado · consulte o status na biblioteca"
+                      : item.state === "uploading"
+                        ? `Enviando ${item.progress}%`
+                        : item.state === "ready"
+                          ? "Pronto para enviar"
+                          : item.state === "cancelled"
+                            ? "Cancelado"
+                            : "Falha no envio"}
+                  </p>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`${item.state === "uploading" ? "Cancelar envio de" : "Remover"} ${item.file.name}`}
+                  onClick={() =>
+                    item.state === "uploading" ? uploads.cancel(item.key) : uploads.remove(item.key)
+                  }
+                >
+                  <X />
+                </Button>
+              </div>
+              {item.state === "uploading" && (
+                <Progress
+                  aria-label={`Progresso de ${item.file.name}`}
+                  value={item.progress}
+                  className="mt-2 h-1.5"
+                />
+              )}
+              {item.error && (
+                <p role="alert" className="mt-2 text-xs text-destructive">
+                  {item.error}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
         <div className="space-y-2">
           <Label htmlFor="upload-collection">Adicionar à coleção</Label>
-          <Select value={collectionId} onValueChange={setCollectionId}>
+          <Select
+            value={selectedCollection}
+            onValueChange={setCollectionId}
+            disabled={uploads.isPending}
+          >
             <SelectTrigger id="upload-collection">
-              <SelectValue />
+              <SelectValue placeholder="Selecione uma coleção" />
             </SelectTrigger>
             <SelectContent>
               {collections.map((collection) => (
@@ -160,17 +175,22 @@ export function UploadDialog({
               ))}
             </SelectContent>
           </Select>
+          {!collections.length && (
+            <p className="text-xs text-muted-foreground">
+              Crie uma coleção antes de enviar documentos.
+            </p>
+          )}
         </div>
         <DialogFooter className="mt-2 gap-2 sm:space-x-0">
-          <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancelar
+          <Button variant="ghost" onClick={() => close(false)}>
+            {uploads.isPending ? "Cancelar todos e fechar" : "Fechar"}
           </Button>
           <Button
-            disabled={!file || upload.isPending}
-            onClick={() => file && upload.mutate({ file, collectionId })}
+            disabled={!ready || uploads.isPending || !selectedCollection}
+            onClick={() => uploads.start(selectedCollection)}
           >
-            {upload.isPending ? <LoaderCircle className="animate-spin" /> : <UploadCloud />}
-            {upload.isPending ? "Enviando..." : "Enviar documento"}
+            {uploads.isPending ? <LoaderCircle className="animate-spin" /> : <UploadCloud />}
+            {uploads.isPending ? "Enviando..." : "Enviar documentos"}
           </Button>
         </DialogFooter>
       </DialogContent>

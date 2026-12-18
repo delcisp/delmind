@@ -1,3 +1,5 @@
+import { mockCollectionService } from "./collection-service";
+import { validateDocumentFile } from "@/lib/document-rules";
 import { mockDocuments } from "@/data/mock-data";
 import type { DocumentService } from "@/services/document-service";
 import type { KnowledgeDocument, UploadDocumentInput } from "@/types";
@@ -27,13 +29,27 @@ export const mockDocumentService: DocumentService = {
     const document = documents.find((item) => item.id === id);
     return document ? { ...document } : undefined;
   },
-  async upload({ file, collectionId }: UploadDocumentInput) {
-    const collectionNames: Record<string, string> = {
-      strategy: "Estratégia de Produto",
-      research: "Pesquisa com Clientes",
-      legal: "Jurídico e Conformidade",
-      operations: "Operações da Equipe",
-    };
+  async upload({ file, collectionId }: UploadDocumentInput, options) {
+    const invalid = validateDocumentFile(file);
+    if (invalid) throw new Error(invalid);
+    await new Promise<void>((resolve, reject) => {
+      if (options?.signal?.aborted) {
+        reject(new DOMException("Envio cancelado.", "AbortError"));
+        return;
+      }
+      const abort = () => {
+        clearTimeout(timer);
+        reject(new DOMException("Envio cancelado.", "AbortError"));
+      };
+      const timer = setTimeout(() => {
+        options?.signal?.removeEventListener("abort", abort);
+        options?.onProgress?.(100);
+        resolve();
+      }, 300);
+      options?.signal?.addEventListener("abort", abort, { once: true });
+    });
+    const collection = await mockCollectionService.get(collectionId);
+    if (!collection) throw new Error("Coleção não encontrada");
     const document: KnowledgeDocument = {
       id: `upload-${crypto.randomUUID()}`,
       name: file.name,
@@ -43,8 +59,8 @@ export const mockDocumentService: DocumentService = {
       uploadedAt: new Date().toISOString(),
       status: "processing",
       collectionId,
-      collectionName: collectionNames[collectionId] ?? "Estratégia de Produto",
-      pages: 1,
+      collectionName: collection.name,
+      pages: 0,
       author: "Delciane Souza",
       summary:
         "Seu arquivo está sendo preparado para pesquisa. Esta demonstração local não envia o arquivo para um servidor.",
@@ -53,13 +69,15 @@ export const mockDocumentService: DocumentService = {
     documents = [document, ...documents];
     window.setTimeout(() => {
       documents = documents.map((item) =>
-        item.id === document.id ? { ...item, status: "completed" as const } : item,
+        item.id === document.id ? { ...item, status: "completed" as const, pages: 1 } : item,
       );
       window.dispatchEvent(new CustomEvent("delmind:documents-changed"));
     }, 3200);
     return { ...document };
   },
   async remove(id) {
+    const removed = documents.find((item) => item.id === id);
+    if (removed?.fileUrl?.startsWith("blob:")) URL.revokeObjectURL(removed.fileUrl);
     documents = documents.filter((document) => document.id !== id);
   },
   async retry(id) {
@@ -68,7 +86,7 @@ export const mockDocumentService: DocumentService = {
     );
     window.setTimeout(() => {
       documents = documents.map((document) =>
-        document.id === id ? { ...document, status: "completed" as const } : document,
+        document.id === id ? { ...document, status: "completed" as const, pages: 1 } : document,
       );
       window.dispatchEvent(new CustomEvent("delmind:documents-changed"));
     }, 2200);

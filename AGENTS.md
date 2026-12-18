@@ -31,3 +31,5 @@ use the editor.
 
 - DelMind is a frontend-only client for an independently maintained Node/Express API; keep HTTP boundaries in `src/services` and demo behavior in `src/services/mock` so mock operations are never presented as live API work.
 - Use TanStack Start's file-based routing and React Query for all pages and shared server-safe data flows; do not introduce React Router or an app-owned backend.
+- Select demo/API adapters only in `src/services/config.ts`; HTTP adapters consume explicit DTO contracts and never fall back to mocks, to keep real and sample data separate.
+- In API mode use client-side route loading and root `beforeLoad` session verification against the external API, preserving existing URLs without an app-owned proxy; cookies remain the external backend's responsibility.

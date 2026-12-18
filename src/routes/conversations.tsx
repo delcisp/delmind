@@ -4,7 +4,9 @@ import { ArrowRight, FileText, MessageSquareText, Plus, Search, Trash2 } from "l
 import { z } from "zod";
 import { toast } from "sonner";
 import { conversationsQueryOptions } from "@/lib/queries";
-import { mockChatService } from "@/services/mock/chat-service";
+import { chatService } from "@/services/chat-service";
+import { isDemoMode } from "@/services/config";
+import { errorMessage } from "@/services/api/client";
 import { pageHead } from "@/lib/metadata";
 import { PageHeader } from "@/components/shared/page-header";
 import { RouteError } from "@/components/shared/route-error";
@@ -29,14 +31,14 @@ function ConversationHistory() {
   const navigate = Route.useNavigate();
   const queryClient = useQueryClient();
   const create = useMutation({
-    mutationFn: mockChatService.create,
+    mutationFn: chatService.create,
     onSuccess: async (conversation) => {
       await queryClient.invalidateQueries({ queryKey: ["conversations"] });
       navigate({ to: "/assistant", search: { conversation: conversation.id } });
     },
   });
   const remove = useMutation({
-    mutationFn: mockChatService.remove,
+    mutationFn: chatService.remove,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["conversations"] });
       toast.success("Conversa removida desta demonstração");

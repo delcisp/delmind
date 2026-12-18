@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowLeft, CheckCircle2, FileText, Sparkles } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { isDemoMode } from "@/services/config";
 import { Logo } from "@/components/brand/logo";
 
 export function AuthLayout({
@@ -40,7 +41,7 @@ export function AuthLayout({
               <span className="grid size-6 place-items-center rounded-md bg-primary text-primary-foreground">
                 <Sparkles className="size-3" />
               </span>
-              Resposta da sua base de conhecimento
+              Exemplo ilustrativo de resposta
             </div>
             <p className="mt-4 text-xs leading-6 text-muted-foreground">
               A estratégia do Q3 prioriza{" "}
@@ -61,7 +62,7 @@ export function AuthLayout({
           </div>
         </div>
         <p className="text-[11px] text-muted-foreground">
-          © 2026 DelMind · Demonstração de interface
+          © 2026 DelMind · Inteligência documental
         </p>
       </aside>
       <main className="flex min-h-screen flex-col px-5 py-6 sm:px-10">
@@ -74,7 +75,7 @@ export function AuthLayout({
             className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="size-3.5" />
-            Voltar à demonstração
+            {isDemoMode ? "Voltar à demonstração" : "Voltar ao início"}
           </Link>
         </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
@@ -86,8 +87,9 @@ export function AuthLayout({
           <div className="mt-6 text-center text-sm text-muted-foreground">{footer}</div>
         </div>
         <p className="text-center text-[10px] leading-5 text-muted-foreground">
-          Autenticação apenas para demonstração. Nenhuma conta é criada e nenhuma credencial é
-          enviada.
+          {isDemoMode
+            ? "Autenticação apenas para demonstração. Nenhuma conta é criada e nenhuma credencial é enviada."
+            : "A autenticação utiliza a API independente do DelMind. Sua sessão depende da configuração segura de cookies no servidor."}
         </p>
       </main>
     </div>
